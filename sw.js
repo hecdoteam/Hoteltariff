@@ -1,5 +1,5 @@
 // Service Worker para ASOTATUR · Tarifario Oficial (GitHub Pages)
-const CACHE_NAME = "asotatur-pwa-v2026-11-24-3";
+const CACHE_NAME = "asotatur-pwa-v2026-12-14-1";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -28,16 +28,18 @@ self.addEventListener("activate", (event) => {
 // si no hay señal (ej. en sótanos de hoteles o túneles), responde desde caché.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = event.request.url;
+  if (url.includes("firestore.googleapis.com") || url.includes("gstatic.com/firebasejs")) return;
 
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const cloned = networkResponse.clone();
-          const urlWithoutQuery = event.request.url.split("?")[0];
+          const urlWithoutQuery = url.split("?")[0];
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, cloned.clone());
-            if (urlWithoutQuery !== event.request.url) {
+            if (urlWithoutQuery !== url) {
               cache.put(urlWithoutQuery, cloned);
             }
           });
@@ -45,7 +47,7 @@ self.addEventListener("fetch", (event) => {
         return networkResponse;
       })
       .catch(() => {
-        const urlWithoutQuery = event.request.url.split("?")[0];
+        const urlWithoutQuery = url.split("?")[0];
         return caches.match(event.request).then(
           (cached) => cached || caches.match(urlWithoutQuery) || caches.match("./index.html")
         );
