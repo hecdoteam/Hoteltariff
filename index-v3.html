@@ -1,0 +1,3893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="app-version" content="2026.12.14.1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Tarifario Oficial · ASOTATUR</title>
+
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tarifario" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <script>
+    // Verificación automática anti-caché
+    (async function checkFreshHtml() {
+      try {
+        if (!navigator.onLine || location.protocol === "file:") return;
+        const currentMeta = document.querySelector('meta[name="app-version"]');
+        const currentVersion = currentMeta ? currentMeta.getAttribute("content") : "";
+        const res = await fetch("./index.html?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const text = await res.text();
+        const match = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+        if (match && match[1] && currentVersion && match[1] !== currentVersion) {
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          location.replace(location.pathname + "?upd=" + Date.now());
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-inner: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --chip-bg: #1e293b;
+      --input-bg: #0f172a;
+      --radius: 12px;
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-inner: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --gold: #d97706;
+      --danger: #dc2626;
+      --chip-bg: #e2e8f0;
+      --input-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 10px 10px 30px;
+      line-height: 1.35;
+      font-size: 14px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Pantalla de bloqueo inicial (Acceso Portal) */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lock-screen.hidden {
+      display: none !important;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .lock-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lock-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .lock-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .lock-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .lock-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .lock-error {
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Encabezado compacto */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 4px 2px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .icon-pill-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .icon-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-pill-btn.app-btn {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .icon-pill-btn.admin-active {
+      border-color: rgba(239, 68, 68, 0.65);
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .offline-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    body.light-mode .offline-banner {
+      color: #b45309;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Salida ultra-compacta */
+    .origin-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .origin-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .origin-label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .origin-value {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .origin-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.secondary {
+      color: var(--muted);
+    }
+
+    .origin-drawer {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .origin-drawer.open {
+      display: block;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Buscador principal protagonismo total */
+    .search-box {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input-wrap input[type="text"] {
+      padding-left: 33px;
+      padding-right: 32px;
+      height: 42px;
+      font-weight: 500;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-search.visible {
+      display: block;
+    }
+
+    .results-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 60;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .results-dropdown.open {
+      display: block;
+    }
+
+    .result-item {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-item:hover, .result-item:active {
+      background: var(--accent-soft);
+    }
+
+    .result-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .result-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .result-prices {
+      text-align: right;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Explorador por zona colapsable */
+    details.zone-explorer {
+      margin-top: 6px;
+    }
+
+    details.zone-explorer summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 2px;
+      user-select: none;
+    }
+
+    details.zone-explorer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .zone-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Historial reciente de cotizaciones */
+    .recent-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+
+    .recent-box.has-items {
+      display: block;
+    }
+
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .recent-clear {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .recent-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .recent-chip {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .recent-chip:hover {
+      border-color: var(--accent);
+    }
+
+    /* Destinos seleccionados y ruta */
+    .stops-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .stops-section.active {
+      display: block;
+    }
+
+    .stops-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .stops-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .stop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+    }
+
+    .stop-badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 5px;
+    }
+
+    .stop-remove {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    .route-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Selector de horas para Servicio de Taxi por Hora */
+    .hours-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 9px;
+    }
+
+    .hours-box.visible {
+      display: block;
+    }
+
+    .hours-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .hours-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hour-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hour-chip.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Barra de descuento manual (%) */
+    .discount-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .discount-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .discount-input-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .discount-field-wrap {
+      position: relative;
+      width: 92px;
+      display: flex;
+      align-items: center;
+    }
+
+    .discount-field-wrap input {
+      height: 32px;
+      padding: 4px 24px 4px 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .discount-pct-sign {
+      position: absolute;
+      right: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    /* Tarjetas de precios (3 columnas claras) */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .route-summary {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .results-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .pricing-grid {
+        gap: 5px;
+      }
+    }
+
+    .price-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      position: relative;
+    }
+
+    .price-card:active {
+      transform: scale(0.97);
+    }
+
+    .price-card.luxury {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .price-tier {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .price-card.luxury .price-tier {
+      color: var(--gold);
+    }
+
+    .price-orig {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-top: 2px;
+      min-height: 15px;
+    }
+
+    .price-usd {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 1px 0;
+    }
+
+    .price-dop {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 16px;
+    }
+
+    .copy-single-hint {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Ajuste manual rápido */
+    .override-panel {
+      display: none;
+      background: var(--card-inner);
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .override-panel.open {
+      display: block;
+    }
+
+    .override-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .override-grid label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .override-grid input {
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Fila compacta: Tasa RD$ + Método de pago */
+    .options-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .options-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-panel {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .mini-panel-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rate-input-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rate-input-row input {
+      height: 34px;
+      padding: 5px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .rate-meta {
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .rate-stale {
+      font-size: 0.7rem;
+      color: #fbbf24;
+      font-weight: 700;
+      margin-top: 3px;
+      display: none;
+    }
+
+    body.light-mode .rate-stale {
+      color: #b45309;
+    }
+
+    .card-warning {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    body.light-mode .card-warning {
+      color: #b91c1c;
+    }
+
+    .card-warning.visible {
+      display: block;
+    }
+
+    /* Cotización WhatsApp */
+    .quote-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .quote-preview {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .copy-main-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 11px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-main-btn:active {
+      transform: scale(0.99);
+    }
+
+    .empty-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 16px 10px;
+    }
+
+    .note-text {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Modales (PIN Admin 100% numérico, Panel Admin, Guía iOS) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 8000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-box.pin-box {
+      max-width: 330px;
+      text-align: center;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .num-key {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 13px 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .num-key:active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .num-key.action {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* Admin Tabs & Lists */
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .admin-tab-btn {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .admin-pane {
+      display: none;
+    }
+
+    .admin-pane.active {
+      display: block;
+    }
+
+    .admin-item-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px;
+      margin-bottom: 7px;
+    }
+
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .admin-price-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .admin-price-inputs label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .admin-price-inputs input {
+      height: 32px;
+      padding: 4px 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .admin-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .sync-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- PANTALLA DE BLOQUEO INICIAL (Acceso Portal) -->
+  <div id="portalLockScreen" class="lock-screen">
+    <div class="lock-box">
+      <div class="lock-top-row">
+        <span class="lock-badge">ASOTATUR · Acceso Restringido</span>
+        <button type="button" class="icon-pill-btn theme-sync-btn" onclick="toggleTheme()">☀️ Claro</button>
+      </div>
+      <div class="lock-title">Tarifario Oficial</div>
+      <div class="lock-sub">Ingresa el código de autorización del portal para desbloquear el tarifario en este dispositivo.</div>
+      <input type="password" id="portalCodeInput" class="lock-input" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" />
+      <button type="button" id="portalUnlockBtn" class="lock-btn">Ingresar al Tarifario</button>
+      <div id="portalLockError" class="lock-error"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        ASOTATUR <span>Tarifario Oficial</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn app-btn" id="installAppBtn" style="display:none;">+ App</button>
+        <button type="button" class="icon-pill-btn" id="adminHeaderBtn">Admin</button>
+        <button type="button" class="icon-pill-btn theme-sync-btn" id="themeToggleBtn">☀️ Claro</button>
+      </div>
+    </div>
+
+    <div id="offlineBanner" class="offline-banner">
+      ⚠️ Sin conexión a Internet — Usando respaldo local actualizado.
+    </div>
+
+    <!-- BLOQUE 1: BÚSQUEDA Y RUTA -->
+    <div class="card">
+      <!-- Barra compacta de Salida -->
+      <div class="origin-bar">
+        <div class="origin-info">
+          <span class="origin-label">Salida:</span>
+          <span class="origin-value" id="originLabel">Santo Domingo / Hotel</span>
+        </div>
+        <div class="origin-actions">
+          <button type="button" class="mini-btn" id="toggleOriginBtn">Cambiar</button>
+          <button type="button" class="mini-btn secondary" id="resetOriginBtn" style="display:none;">Restablecer</button>
+        </div>
+      </div>
+
+      <!-- Selector desplegable de Salida -->
+      <div class="origin-drawer" id="originDrawer">
+        <div class="chip-row" id="originQuickChips">
+          <button type="button" class="chip active" data-origin="HOTEL">Hotel (SDQ)</button>
+          <button type="button" class="chip" data-origin="Aeropuerto Internacional de Las Américas (AILA / SDQ)">AILA (SDQ)</button>
+          <button type="button" class="chip" data-origin="Aeropuerto Internacional La Isabela / El Higüero (JBQ)">El Higüero (JBQ)</button>
+          <button type="button" class="chip" data-origin="Boca Chica">Boca Chica</button>
+          <button type="button" class="chip" data-origin="Juan Dolio">Juan Dolio</button>
+          <button type="button" class="chip" data-origin="Punta Cana">Punta Cana</button>
+        </div>
+        <input type="text" id="originSearchInput" placeholder="Buscar otro punto de salida (ej. Puerto Plata, Santiago, Naco...)" autocomplete="off" />
+        <div class="results-dropdown" id="originDropdown" style="position:static; margin-top:6px; max-height:180px;"></div>
+      </div>
+
+      <!-- Buscador principal -->
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Buscar destino, zona, hotel, aeropuerto o municipio..." autocomplete="off" />
+          <button type="button" class="clear-search" id="clearSearchBtn" title="Limpiar">✕</button>
+        </div>
+        <div class="results-dropdown" id="resultsDropdown"></div>
+      </div>
+
+      <!-- Explorador por zona colapsable -->
+      <details class="zone-explorer" id="zoneExplorer">
+        <summary>📂 O elegir de la lista por zona</summary>
+        <div class="zone-grid">
+          <select id="zoneSelect">
+            <option value="">Todas las zonas...</option>
+          </select>
+          <select id="zoneDestSelect">
+            <option value="">Seleccionar lugar...</option>
+          </select>
+        </div>
+      </details>
+
+      <!-- Historial reciente -->
+      <div class="recent-box" id="recentBox">
+        <div class="recent-header">
+          <span id="recentCountLabel">🕒 Recientes</span>
+          <button type="button" class="recent-clear" id="clearRecentBtn">Borrar historial</button>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+
+      <!-- Destinos seleccionados -->
+      <div class="stops-section" id="stopsSection">
+        <div class="stops-header">
+          <span class="stops-title" id="stopsTitle">Destino seleccionado</span>
+          <button type="button" class="mini-btn secondary" id="clearStopsBtn">Limpiar</button>
+        </div>
+        <div class="stops-list" id="stopsList"></div>
+
+        <!-- Selector interactivo de horas para Servicio de Taxi por Hora -->
+        <div class="hours-box" id="hoursBox">
+          <div class="hours-top">
+            <span>⏱️ Duración del servicio por hora</span>
+            <span id="hoursSummaryLabel">2 horas (mínimo)</span>
+          </div>
+          <div class="hours-controls">
+            <button type="button" class="hour-chip" id="hourMinusBtn">-1h</button>
+            <button type="button" class="hour-chip active" data-hours="2">2h</button>
+            <button type="button" class="hour-chip" data-hours="3">3h</button>
+            <button type="button" class="hour-chip" data-hours="4">4h</button>
+            <button type="button" class="hour-chip" data-hours="6">6h</button>
+            <button type="button" class="hour-chip" data-hours="8">8h</button>
+            <button type="button" class="hour-chip" id="hourPlusBtn">+1h</button>
+          </div>
+        </div>
+
+        <div class="route-controls" style="margin-top:8px;">
+          <div class="segmented">
+            <button type="button" class="seg-btn active" id="oneWayBtn">Solo ida</button>
+            <button type="button" class="seg-btn" id="roundTripBtn">Ida y vuelta</button>
+          </div>
+          <button type="button" class="mini-btn" id="addStopFocusBtn">+ Parada</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: TARIFAS Y COTIZACIÓN -->
+    <div class="card" id="resultsCard">
+      <div class="empty-hint" id="emptyStateHint">
+        Escribe o selecciona un destino arriba para ver las tarifas oficiales al instante.
+      </div>
+
+      <div id="quoteContent" style="display:none;">
+        <div class="results-header">
+          <div class="route-summary" id="routeSummaryTitle">Ruta</div>
+          <div class="results-actions-right">
+            <button type="button" class="mini-btn" id="newQuoteBtn">🔄 Nueva cotización</button>
+            <button type="button" class="mini-btn secondary" id="toggleOverrideBtn">✏️ Ajustar precios</button>
+          </div>
+        </div>
+
+        <!-- Descuento manual numérico (%) aplicado al total de los servicios -->
+        <div class="discount-bar">
+          <div class="discount-label">
+            <span>🏷️ Descuento al total (%)</span>
+          </div>
+          <div class="discount-input-group">
+            <div class="discount-field-wrap">
+              <input type="text" id="discountPercentInput" inputmode="decimal" maxlength="5" placeholder="0" aria-label="Descuento porcentaje" />
+              <span class="discount-pct-sign">%</span>
+            </div>
+            <button type="button" class="mini-btn secondary" id="clearDiscountBtn" title="Quitar descuento">✕</button>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas de vehículos -->
+        <div class="pricing-grid">
+          <div class="price-card" data-tier="Normal">
+            <div class="price-tier">Normal</div>
+            <div class="price-orig" id="origNormal"></div>
+            <div class="price-usd" id="usdNormal">US$ 0</div>
+            <div class="price-dop" id="dopNormal"></div>
+            <div class="copy-single-hint">Tocar para copiar</div>
+          </div>
+          <div class="price-card" data-tier="Minivan">
+            <div class="price-tier">Minivan</div>
+            <div class="price-orig" id="origMinivan"></div>
+            <div class="price-usd" id="usdMinivan">US$ 0</div>
+            <div class="price-dop" id="dopMinivan"></div>
+            <div class="copy-single-hint">Tocar para copiar</div>
+          </div>
+          <div class="price-card luxury" data-tier="Luxury">
+            <div class="price-tier">★ Luxury</div>
+            <div class="price-orig" id="origLuxury"></div>
+            <div class="price-usd" id="usdLuxury">US$ 0</div>
+            <div class="price-dop" id="dopLuxury"></div>
+            <div class="copy-single-hint">Tocar para copiar</div>
+          </div>
+        </div>
+
+        <!-- Ajuste manual rápido -->
+        <div class="override-panel" id="overridePanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Ajuste manual rápido (US$)</span>
+            <button type="button" class="mini-btn secondary" id="resetOverrideBtn">Restaurar oficial</button>
+          </div>
+          <div class="override-grid">
+            <div>
+              <label for="ovNormal">Normal</label>
+              <input type="number" id="ovNormal" min="0" step="1" />
+            </div>
+            <div>
+              <label for="ovMinivan">Minivan</label>
+              <input type="number" id="ovMinivan" min="0" step="1" />
+            </div>
+            <div>
+              <label for="ovLuxury">Luxury</label>
+              <input type="number" id="ovLuxury" min="0" step="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="note-text" id="estimationNote" style="display:none; margin-bottom:8px;"></div>
+        <div class="note-text" id="roundTripWaitNote" style="display:none; margin-bottom:8px;"></div>
+
+        <!-- Tasa RD$ y Método de pago -->
+        <div class="options-row">
+          <div class="mini-panel">
+            <div class="mini-panel-title">
+              <span>💱 Tasa RD$ (1 US$)</span>
+              <button type="button" class="mini-btn secondary" id="clearRateBtn" style="padding:2px 6px; font-size:0.68rem;">✕</button>
+            </div>
+            <div class="rate-input-row">
+              <input type="number" id="exchangeRateInput" step="0.01" min="1" placeholder="Ej. 61.50" />
+            </div>
+            <div class="rate-meta" id="rateTimestampText">Sin tasa guardada</div>
+            <div class="rate-stale" id="rateStaleWarning">⏳ Esta tasa tiene más de 24 horas guardada. Verifica si cambió hoy.</div>
+          </div>
+
+          <div class="mini-panel">
+            <div class="mini-panel-title">
+              <span>💳 Método de pago</span>
+            </div>
+            <div class="segmented" style="width:100%; display:flex;">
+              <button type="button" class="seg-btn active" id="payCashBtn" style="flex:1;">Efectivo</button>
+              <button type="button" class="seg-btn" id="payCardBtn" style="flex:1;">Tarjeta</button>
+            </div>
+            <div class="card-warning" id="cardWarningBox">
+              ⚠️ <strong>Pago con tarjeta:</strong> se aplicará un cargo adicional de entre <strong>4 % y 7 %</strong>, dependiendo de la plataforma o POS utilizado (CardNET, AZUL, Billet, MIO, etc.).
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensaje para WhatsApp -->
+        <div class="quote-bar">
+          <span style="font-size:0.76rem; font-weight:800; color:var(--muted);">📲 Mensaje para WhatsApp</span>
+          <div class="segmented">
+            <button type="button" class="seg-btn active" id="langEsBtn">ES · Español</button>
+            <button type="button" class="seg-btn" id="langEnBtn">EN · English</button>
+          </div>
+        </div>
+
+        <div class="quote-preview" id="quotePreviewBox"></div>
+        <button type="button" class="copy-main-btn" id="copyQuoteBtn">📋 Copiar tarifas</button>
+      </div>
+    </div>
+
+    <div class="footer">hecdoapp · @hecdoteam</div>
+  </div>
+
+  <!-- MODAL PIN NUMÉRICO ADMINISTRADOR (Acceso Admin) -->
+  <div id="adminPinModal" class="modal-overlay">
+    <div class="modal-box pin-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:0.8rem; font-weight:800; color:var(--accent);">🔐 Acceso Administrador</span>
+        <button type="button" class="mini-btn secondary" id="closePinModalBtn">✕</button>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted);">Ingresa el PIN numérico de 4 dígitos</div>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pinErrorMsg" style="color:var(--danger); font-size:0.76rem; font-weight:700; min-height:18px;"></div>
+      <div class="numpad" id="adminNumpad">
+        <button type="button" class="num-key" data-digit="1">1</button>
+        <button type="button" class="num-key" data-digit="2">2</button>
+        <button type="button" class="num-key" data-digit="3">3</button>
+        <button type="button" class="num-key" data-digit="4">4</button>
+        <button type="button" class="num-key" data-digit="5">5</button>
+        <button type="button" class="num-key" data-digit="6">6</button>
+        <button type="button" class="num-key" data-digit="7">7</button>
+        <button type="button" class="num-key" data-digit="8">8</button>
+        <button type="button" class="num-key" data-digit="9">9</button>
+        <button type="button" class="num-key action" id="pinClearBtn">Borrar</button>
+        <button type="button" class="num-key" data-digit="0">0</button>
+        <button type="button" class="num-key action" id="pinSubmitBtn">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL ADMINISTRADOR -->
+  <div id="adminPanelModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="admin-header">
+        <div>
+          <strong style="font-size:0.95rem;">⚙️ Panel Administrador · ASOTATUR</strong>
+          <div style="margin-top:3px;"><span class="sync-pill" id="firebaseStatusBadge">☁️ Verificando nube...</span></div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="mini-btn" id="adminSaveCloudBtn">☁️ Guardar y Sincronizar</button>
+          <button type="button" class="icon-pill-btn admin-active" id="exitAdminBtn">Salir de Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="tabEdit">🔍 Buscar / Editar</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabNew">➕ Nuevo Lugar</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabBulk">⚡ Edición Masiva / Rango</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabBackup">☁️ Nube y Backup</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabSecurity">🔐 Seguridad / IPs</button>
+      </div>
+
+      <!-- TAB 1: BUSCAR / EDITAR -->
+      <div id="tabEdit" class="admin-pane active">
+        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <input type="text" id="adminSearchInput" placeholder="Buscar destino, zona o referencia para editar..." style="flex:1; min-width:200px;" />
+          <button type="button" class="mini-btn secondary" id="adminUndoBtn" disabled>↩ Deshacer</button>
+        </div>
+        <div id="adminCountLabel" style="font-size:0.74rem; color:var(--muted); margin-bottom:6px;"></div>
+        <div id="adminResultsList" style="max-height:48vh; overflow-y:auto;"></div>
+      </div>
+
+      <!-- TAB 2: NUEVO LUGAR -->
+      <div id="tabNew" class="admin-pane">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="newDestName">Nombre del destino *</label>
+            <input type="text" id="newDestName" placeholder="Ej. Hotel Kimpton Las Mercedes" />
+          </div>
+          <div class="admin-field">
+            <label for="newDestZone">Zona *</label>
+            <input type="text" id="newDestZone" list="adminZonesDatalist" placeholder="Selecciona o escribe una zona" />
+            <datalist id="adminZonesDatalist"></datalist>
+          </div>
+          <div class="admin-field">
+            <label for="newDestRef">Referencia / Ubicación</label>
+            <input type="text" id="newDestRef" placeholder="Ej. Zona Colonial · Calle Las Mercedes" />
+          </div>
+          <div class="admin-field">
+            <label for="newDestLocal">Tipo de zona</label>
+            <select id="newDestLocal">
+              <option value="true">Local (Gran Santo Domingo)</option>
+              <option value="false">Interior / Larga distancia</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-price-inputs">
+          <div>
+            <label for="newPriceNormal">Normal (US$) *</label>
+            <input type="number" id="newPriceNormal" min="1" step="1" placeholder="25" />
+          </div>
+          <div>
+            <label for="newPriceMinivan">Minivan (US$) *</label>
+            <input type="number" id="newPriceMinivan" min="1" step="1" placeholder="30" />
+          </div>
+          <div>
+            <label for="newPriceLuxury">Luxury (US$) *</label>
+            <input type="number" id="newPriceLuxury" min="1" step="1" placeholder="40" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:8px;">
+          <label style="font-size:0.78rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="newDestRoundTrip" checked /> Permitir Ida y Vuelta
+          </label>
+          <button type="button" class="copy-main-btn" id="createNewDestBtn" style="width:auto; padding:9px 16px;">➕ Agregar Destino</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: EDICIÓN MASIVA / POR RANGO -->
+      <div id="tabBulk" class="admin-pane">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="bulkVehicle">Vehículo objetivo</label>
+            <select id="bulkVehicle">
+              <option value="ALL">Todos los vehículos (Normal, Minivan y Luxury)</option>
+              <option value="Normal">Solo Normal</option>
+              <option value="Minivan">Solo Minivan</option>
+              <option value="Luxury">Solo Luxury</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="bulkMode">Tipo de condición</label>
+            <select id="bulkMode">
+              <option value="exact">Precio exacto actual (US$)</option>
+              <option value="range">Rango de precios actual (Desde – Hasta)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="bulkFromPrice" id="bulkFromLabel">Precio actual exacto (US$)</label>
+            <input type="number" id="bulkFromPrice" min="0" step="1" placeholder="Ej. 10" />
+          </div>
+          <div class="admin-field" id="bulkToWrap" style="display:none;">
+            <label for="bulkToPrice">Hasta precio actual (US$)</label>
+            <input type="number" id="bulkToPrice" min="0" step="1" placeholder="Ej. 20" />
+          </div>
+          <div class="admin-field">
+            <label for="bulkActionType">Acción a aplicar</label>
+            <select id="bulkActionType">
+              <option value="set">Fijar nuevo precio (US$)</option>
+              <option value="delta">Sumar o restar monto fijo (+/- US$)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="bulkTargetValue" id="bulkTargetLabel">Nuevo precio (US$)</label>
+            <input type="number" id="bulkTargetValue" step="1" placeholder="Ej. 15" />
+          </div>
+          <div class="admin-field" style="grid-column: 1 / -1;">
+            <label for="bulkZoneFilter">Filtrar por zona (opcional)</label>
+            <select id="bulkZoneFilter">
+              <option value="">Todas las zonas</option>
+            </select>
+          </div>
+        </div>
+        <div id="bulkPreviewBox" style="padding:8px 10px; background:var(--card-inner); border:1px solid var(--border); border-radius:8px; font-size:0.78rem; margin-bottom:8px;">
+          Completa los valores para previsualizar cuántos destinos cambiarán.
+        </div>
+        <button type="button" class="copy-main-btn" id="applyBulkBtn">⚡ Aplicar cambio masivo</button>
+      </div>
+
+      <!-- TAB 4: NUBE Y BACKUP -->
+      <div id="tabBackup" class="admin-pane">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="copy-main-btn" id="backupForceSyncBtn">☁️ Guardar tarifas actuales en Firebase (crea backup automático)</button>
+          <button type="button" class="mini-btn" id="restoreCloudBackupBtn" style="padding:10px; text-align:center;">⏪ Restaurar último backup guardado en Firebase</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="mini-btn" id="downloadJsonBtn" style="padding:10px; text-align:center;">⬇️ Descargar Backup (.json)</button>
+            <label class="mini-btn" style="padding:10px; text-align:center; cursor:pointer; display:block;">
+              ⬆️ Importar Backup (.json)
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+          <button type="button" class="mini-btn secondary" id="resetFactoryVaultBtn" style="padding:9px; text-align:center;">🔄 Restaurar tarifas base originales (tarifas.js)</button>
+          <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;" />
+          <button type="button" class="mini-btn" id="lockPortalSessionBtn" style="padding:9px; text-align:center; color:var(--danger); border-color:rgba(239,68,68,0.5);">🔒 Cerrar sesión del portal (pedir código de acceso)</button>
+        </div>
+      </div>
+
+      <!-- TAB 5: SEGURIDAD / CAMBIO DE CLAVES Y REGISTRO DE IPs -->
+      <div id="tabSecurity" class="admin-pane">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:var(--card-inner); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">🔑 Cambiar código del portal</div>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="newPortalCodeInput">Nuevo código</label>
+                <input type="text" id="newPortalCodeInput" placeholder="Ej. NUEVO2027" autocomplete="off" style="text-transform:uppercase;" />
+              </div>
+              <div class="admin-field">
+                <label for="confirmPortalCodeInput">Confirmar código</label>
+                <input type="text" id="confirmPortalCodeInput" placeholder="Repite el código" autocomplete="off" style="text-transform:uppercase;" />
+              </div>
+            </div>
+            <button type="button" class="copy-main-btn" id="savePortalCodeBtn" style="padding:9px;">💾 Guardar código del portal</button>
+          </div>
+
+          <div style="background:var(--card-inner); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">🛡️ Cambiar PIN de Admin (4 dígitos)</div>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="newAdminPinInput">Nuevo PIN (4 dígitos)</label>
+                <input type="password" id="newAdminPinInput" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password" />
+              </div>
+              <div class="admin-field">
+                <label for="confirmAdminPinInput">Confirmar PIN</label>
+                <input type="password" id="confirmAdminPinInput" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password" />
+              </div>
+            </div>
+            <button type="button" class="copy-main-btn" id="saveAdminPinBtn" style="padding:9px;">💾 Guardar PIN de Admin</button>
+          </div>
+
+          <div style="background:var(--card-inner); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <div style="font-size:0.84rem; font-weight:700;">🌐 IPs de dispositivos que han entrado</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="mini-btn" id="refreshIpLogsBtn">🔄 Actualizar</button>
+                <button type="button" class="mini-btn" id="clearIpLogsBtn" style="color:var(--danger); border-color:rgba(239,68,68,0.45);">🗑️ Limpiar</button>
+              </div>
+            </div>
+            <div id="ipLogsStatus" style="font-size:0.74rem; color:var(--muted); margin-bottom:6px;">Últimos 50 accesos registrados.</div>
+            <div id="ipLogsList" style="max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+              <div style="font-size:0.78rem; color:var(--muted);">Cargando registro de accesos...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA INSTALACIÓN APP EN IPHONE -->
+  <div id="iosInstallModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:360px; text-align:center;">
+      <div style="font-size:1rem; font-weight:800; margin-bottom:8px;">📲 Instalar App en iPhone / iPad</div>
+      <div style="font-size:0.82rem; color:var(--muted); text-align:left; line-height:1.5; margin-bottom:12px;">
+        1. Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) en la barra inferior de Safari.<br>
+        2. Desliza hacia abajo y selecciona <strong>"Agregar a inicio"</strong> (Add to Home Screen).
+      </div>
+      <button type="button" class="copy-main-btn" id="closeIosInstallBtn">Entendido</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <!-- Base de datos cifrada externa -->
+  <script src="tarifas.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. UTILIDADES DE SEGURIDAD (SHA-256 + SALT + DECODIFICACIÓN CONFIG)
+    // =========================================================================
+    const _CFG_K = "HECDO_CFG_SHIELD_2026";
+    const _OBF_SALT = "KTYsMC4rNjQYNzYrLSoTNz5eRG0EeHd1GzlueXw=";
+    const _OBF_FB = "M2ciNCYUJj9lZXEJAD8tFyZxXnMOJSoqLA1ocnd+byIJDCMtFg1xXXtkZSAUJSdqehNlc3EpPDEkADBfUVtYan9hJyAzKjImLH4rKCd1c3FUWUBTKiQwIS4vM2gkMD5qZWc8NjBYVVFCASFhfm08LCouKzI7ZCYtJmYFEk8=";
+    let _PORTAL_HASH = "dfce7581857d05187631cc6d2fba40cab7f45f09f8d6a82eb2ac56b6f1262b90";
+    let _ADMIN_HASH = "a5b763187745063aace88c41efdec1fee10b149fd7d3670d1ec9e4671bc22284";
+
+    function _decodeCfg(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      const kb = new TextEncoder().encode(_CFG_K);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i) ^ kb[i % kb.length];
+      }
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    // SHA-256 puro en JS (respaldo si crypto.subtle no está disponible en file://)
+    function _sha256Fallback(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = "";
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while ((ascii.length % 64) - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function sha256Salted(secret) {
+      const salt = _decodeCfg(_OBF_SALT);
+      const raw = salt + secret;
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(raw);
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      const utf8Bytes = new TextEncoder().encode(raw);
+      let bin = "";
+      for (let i = 0; i < utf8Bytes.length; i++) bin += String.fromCharCode(utf8Bytes[i]);
+      return _sha256Fallback(bin);
+    }
+
+    // =========================================================================
+    // 2. DATOS, CACHÉ LOCAL Y SINCRONIZACIÓN FIREBASE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      PORTAL_AUTH: "asotatur_portal_auth_v1",
+      BACKUP_DESTS: "asotatur_destinations_backup_v1",
+      THEME: "asotatur_theme_v1",
+      RATE: "asotatur_exchange_rate_v1",
+      RATE_TS: "asotatur_exchange_rate_ts_v1",
+      RECENT_QUOTES: "asotatur_recent_quotes_v1",
+      PORTAL_HASH: "asotatur_portal_hash_v1",
+      ADMIN_HASH: "asotatur_admin_hash_v1",
+      IP_LOGS: "asotatur_ip_logs_v1"
+    };
+
+    let LIVE_DESTINATIONS = [];
+    let INDEXED_DESTINATIONS = [];
+    let DESTINATION_MAP = new Map();
+
+    function normalizeText(str) {
+      return (str || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function rebuildDestinationIndex(list) {
+      LIVE_DESTINATIONS = Array.isArray(list) ? list : [];
+      INDEXED_DESTINATIONS = LIVE_DESTINATIONS.map((d, idx) => ({
+        ...d,
+        id: idx,
+        searchBlob: normalizeText(`${d.name} ${d.zone} ${d.ref}`)
+      }));
+      DESTINATION_MAP = new Map();
+      INDEXED_DESTINATIONS.forEach(d => DESTINATION_MAP.set(d.name, d));
+    }
+
+    function loadInitialDestinations() {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEYS.BACKUP_DESTS);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            rebuildDestinationIndex(parsed);
+            return;
+          }
+        }
+      } catch (e) {}
+      const base = Array.isArray(window.DESTINATIONS) ? window.DESTINATIONS : [];
+      rebuildDestinationIndex(base);
+      try {
+        if (base.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.BACKUP_DESTS, JSON.stringify(base));
+        }
+      } catch (e) {}
+    }
+
+    loadInitialDestinations();
+
+    // =========================================================================
+    // 3. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      origin: "HOTEL",
+      stops: [],
+      roundTrip: false,
+      hourlyHours: 2,
+      discountPercent: 0,
+      paymentMethod: "cash",
+      lang: "es",
+      exchangeRate: null,
+      exchangeRateTs: null,
+      customPrices: null,
+      isAdmin: false,
+      adminPinBuffer: "",
+      adminUndoStack: []
+    };
+
+    const VEHICLES = ["Normal", "Minivan", "Luxury"];
+
+    // =========================================================================
+    // 4. TEMA OSCURO / CLARO
+    // =========================================================================
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      document.querySelectorAll(".theme-sync-btn").forEach(btn => {
+        btn.textContent = isLight ? "🌙 Oscuro" : "☀️ Claro";
+      });
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, isLight ? "light" : "dark");
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const next = document.body.classList.contains("light-mode") ? "dark" : "light";
+      applyTheme(next);
+    }
+
+    (function initTheme() {
+      let saved = "dark";
+      try {
+        saved = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
+      } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+
+    // =========================================================================
+    // 5. ACCESO ÚNICO AL PORTAL (Acceso Portal) CON SESIÓN PERMANENTE
+    // =========================================================================
+    const portalLockScreen = document.getElementById("portalLockScreen");
+    const portalCodeInput = document.getElementById("portalCodeInput");
+    const portalLockError = document.getElementById("portalLockError");
+
+    function checkPortalSession() {
+      try {
+        if (localStorage.getItem(STORAGE_KEYS.PORTAL_AUTH) === _PORTAL_HASH) {
+          portalLockScreen.classList.add("hidden");
+          return true;
+        }
+      } catch (e) {}
+      portalLockScreen.classList.remove("hidden");
+      return false;
+    }
+
+    async function attemptPortalUnlock() {
+      const code = (portalCodeInput.value || "").trim().toUpperCase();
+      if (!code) {
+        portalLockError.textContent = "Escribe el código de autorización.";
+        return;
+      }
+      const digest = await sha256Salted(code);
+      if (digest === _PORTAL_HASH) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PORTAL_AUTH, _PORTAL_HASH);
+        } catch (e) {}
+        portalLockError.textContent = "";
+        portalCodeInput.value = "";
+        portalLockScreen.classList.add("hidden");
+        showToast("Acceso autorizado");
+      } else {
+        portalLockError.textContent = "Código incorrecto. Verifica e intenta de nuevo.";
+      }
+    }
+
+    document.getElementById("portalUnlockBtn").addEventListener("click", attemptPortalUnlock);
+    portalCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") attemptPortalUnlock();
+    });
+    (function loadCustomHashes() {
+      try {
+        const savedPortal = localStorage.getItem(STORAGE_KEYS.PORTAL_HASH);
+        if (savedPortal && savedPortal.length === 64) _PORTAL_HASH = savedPortal;
+        const savedAdmin = localStorage.getItem(STORAGE_KEYS.ADMIN_HASH);
+        if (savedAdmin && savedAdmin.length === 64) _ADMIN_HASH = savedAdmin;
+      } catch (e) {}
+    })();
+
+    checkPortalSession();
+
+    // =========================================================================
+    // 6. BOTÓN + APP (PWA INSTALL ANDROID + IPHONE) Y MANIFEST DINÁMICO
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+
+    function isStandaloneApp() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function isIosDevice() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent);
+    }
+
+    (function injectDynamicManifest() {
+      try {
+        const manifestObj = {
+          name: "ASOTATUR · Tarifario Oficial",
+          short_name: "Tarifario",
+          start_url: "./index.html",
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#0f172a",
+          icons: [
+            {
+              src: "apple-touch-icon.png",
+              sizes: "180x180",
+              type: "image/png"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    if (!isStandaloneApp() && isIosDevice()) {
+      installAppBtn.style.display = "inline-flex";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandaloneApp()) {
+        installAppBtn.style.display = "inline-flex";
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installAppBtn.style.display = "none";
+      showToast("App instalada correctamente");
+    });
+
+    installAppBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          installAppBtn.style.display = "none";
+        }
+        deferredInstallPrompt = null;
+      } else if (isIosDevice()) {
+        document.getElementById("iosInstallModal").classList.add("open");
+      } else {
+        showToast("Usa el menú del navegador → Instalar aplicación");
+      }
+    });
+
+    document.getElementById("closeIosInstallBtn").addEventListener("click", () => {
+      document.getElementById("iosInstallModal").classList.remove("open");
+    });
+
+    // =========================================================================
+    // 7. MOTOR DE TARIFAS Y CÁLCULO SIMÉTRICO
+    // =========================================================================
+    function formatMoney(val) {
+      return Number.isInteger(val) ? val.toString() : val.toFixed(2);
+    }
+
+    function formatDOP(usdAmount) {
+      if (!state.exchangeRate || isNaN(state.exchangeRate) || state.exchangeRate <= 0) return "";
+      const dop = Math.round(usdAmount * state.exchangeRate);
+      return `RD$ ${dop.toLocaleString("es-DO")}`;
+    }
+
+    function getMacroArea(destObj) {
+      if (!destObj) return "SD_CENTRAL";
+      const z = destObj.zone || "";
+      const n = destObj.name || "";
+      if (n.includes("Las Américas") || n.includes("La Caleta")) return "AILA";
+      if (n.includes("El Higüero") || n.includes("La Isabela")) return "JBQ";
+      if (z.includes("Boca Chica") || n.includes("Boca Chica") || n === "Andrés" || n === "Jubey" || n === "Monte Adentro") return "BOCA_CHICA";
+      if (z.includes("Distrito Nacional") || z.startsWith("Lugares SD")) return "SD_CENTRAL";
+      if (z.includes("Santo Domingo Oeste") || z.includes("Los Alcarrizos")) return "SD_OESTE";
+      if (z.includes("Santo Domingo Este")) return "SD_ESTE";
+      if (z.includes("Santo Domingo Norte")) return "SD_NORTE";
+      if (z.includes("Pedro Brand")) return "PEDRO_BRAND";
+      if (z.includes("Guerra")) return "GUERRA";
+      if (z.includes("Puertos")) return "PUERTO_SD";
+      return "INTERIOR";
+    }
+
+    function isAirportOrPort(destObj) {
+      if (!destObj) return false;
+      const z = destObj.zone || "";
+      const n = destObj.name || "";
+      return z === "Aeropuertos" || z === "Puertos" || n.includes("El Higüero") || n.includes("La Caleta");
+    }
+
+    function isInterior(destObj) {
+      return destObj && destObj.local === false;
+    }
+
+    function isGranSD(destObj) {
+      return destObj && destObj.local === true && !isAirportOrPort(destObj);
+    }
+
+    const HOURLY_BASE_NAME = "Servicio de Taxi por Hora (Mínimo 2 horas)";
+    const HOURLY_EXTRA_NAME = "Hora Adicional (Santo Domingo)";
+
+    function getHourlyPriceForVehicle(vehicle) {
+      const baseDest = DESTINATION_MAP.get(HOURLY_BASE_NAME);
+      const extraDest = DESTINATION_MAP.get(HOURLY_EXTRA_NAME);
+      const basePrice = baseDest ? baseDest.prices[vehicle] : (vehicle === "Normal" ? 40 : vehicle === "Minivan" ? 50 : 80);
+      const extraPrice = extraDest ? extraDest.prices[vehicle] : (vehicle === "Normal" ? 20 : vehicle === "Minivan" ? 25 : 40);
+      const hours = Math.max(2, Math.min(24, Number(state.hourlyHours) || 2));
+      return basePrice + (hours - 2) * extraPrice;
+    }
+
+    function estimateLegPrice(fromName, toName, vehicle) {
+      if (toName === HOURLY_BASE_NAME) {
+        return { price: getHourlyPriceForVehicle(vehicle), estimated: false };
+      }
+
+      if (fromName === "HOTEL") {
+        const dest = DESTINATION_MAP.get(toName);
+        if (!dest) return { price: 0, estimated: false };
+        return { price: dest.prices[vehicle], estimated: false };
+      }
+
+      if (toName === "HOTEL") {
+        const orig = DESTINATION_MAP.get(fromName);
+        if (!orig) return { price: 0, estimated: false };
+        return { price: orig.prices[vehicle], estimated: false };
+      }
+
+      if (fromName === toName) {
+        const same = DESTINATION_MAP.get(toName);
+        if (same && !isInterior(same) && !isAirportOrPort(same)) {
+          const minLocal = { Normal: 10, Minivan: 15, Luxury: 40 };
+          return { price: minLocal[vehicle], estimated: true };
+        }
+        return { price: 0, estimated: true };
+      }
+
+      const A = DESTINATION_MAP.get(fromName);
+      const B = DESTINATION_MAP.get(toName);
+      if (!A || !B) return { price: 0, estimated: true };
+
+      const pA = A.prices[vehicle];
+      const pB = B.prices[vehicle];
+
+      if (isInterior(A) && isGranSD(B)) {
+        return { price: pA, estimated: true };
+      }
+
+      if (isGranSD(A) && isInterior(B)) {
+        return { price: pB, estimated: true };
+      }
+
+      if (isAirportOrPort(A) && isGranSD(B)) {
+        const areaB = getMacroArea(B);
+        if (areaB === "SD_CENTRAL") {
+          return { price: pA, estimated: true };
+        }
+        const surcharge = Math.max(0, Math.round((pB - 20) * 0.6));
+        return { price: pA + surcharge, estimated: true };
+      }
+
+      if (isGranSD(A) && isAirportOrPort(B)) {
+        const areaA = getMacroArea(A);
+        if (areaA === "SD_CENTRAL") {
+          return { price: pB, estimated: true };
+        }
+        const surcharge = Math.max(0, Math.round((pA - 20) * 0.6));
+        return { price: pB + surcharge, estimated: true };
+      }
+
+      if ((isAirportOrPort(A) && isInterior(B)) || (isInterior(A) && isAirportOrPort(B))) {
+        const intObj = isInterior(A) ? A : B;
+        const airObj = isAirportOrPort(A) ? A : B;
+        const areaAir = getMacroArea(airObj);
+        const intZone = intObj.zone || "";
+        const intName = intObj.name || "";
+
+        if (areaAir === "AILA") {
+          if (intName.includes("Juan Dolio") || intZone.includes("San Pedro de Macorís")) {
+            const mapJD = { Normal: 65, Minivan: 75, Luxury: 110 };
+            return { price: mapJD[vehicle], estimated: true };
+          }
+          if (intZone.includes("Este") || intName.includes("Romana") || intName.includes("Punta Cana") || intName.includes("Bávaro") || intName.includes("Bayahíbe") || intName.includes("Cap Cana")) {
+            const discount = { Normal: 20, Minivan: 20, Luxury: 30 }[vehicle];
+            return { price: Math.max(80, intObj.prices[vehicle] - discount), estimated: true };
+          }
+        }
+        return { price: intObj.prices[vehicle] + Math.round(airObj.prices[vehicle] * 0.4), estimated: true };
+      }
+
+      if (isGranSD(A) && isGranSD(B)) {
+        const areaA = getMacroArea(A);
+        const areaB = getMacroArea(B);
+        const minLocal = { Normal: 10, Minivan: 15, Luxury: 40 }[vehicle];
+        if (areaA === areaB) {
+          return { price: Math.max(minLocal, Math.min(pA, pB)), estimated: true };
+        }
+        return { price: Math.max(minLocal, Math.round((pA + pB) * 0.65)), estimated: true };
+      }
+
+      if (isInterior(A) && isInterior(B)) {
+        const zoneA = A.zone || "";
+        const zoneB = B.zone || "";
+        const sameRegion = zoneA === zoneB;
+        if (sameRegion) {
+          const diff = Math.abs(pA - pB);
+          const floor = { Normal: 60, Minivan: 75, Luxury: 110 }[vehicle];
+          return { price: Math.max(floor, diff + Math.round(Math.min(pA, pB) * 0.35)), estimated: true };
+        }
+        return { price: Math.round((pA + pB) * 0.85), estimated: true };
+      }
+
+      return { price: Math.max(pA, pB), estimated: true };
+    }
+
+    function calculateOfficialForVehicle(vehicle) {
+      if (state.stops.length === 0) {
+        return { total: 0, anyEstimated: false, roundTripDiscountApplied: false, hasRoundTripWaitNote: false };
+      }
+
+      let total = 0;
+      let anyEstimated = false;
+      let roundTripDiscountApplied = false;
+      let hasRoundTripWaitNote = false;
+      let currentFrom = state.origin;
+
+      for (let i = 0; i < state.stops.length; i++) {
+        const stopName = state.stops[i];
+        const leg = estimateLegPrice(currentFrom, stopName, vehicle);
+        total += leg.price;
+        if (leg.estimated) anyEstimated = true;
+        currentFrom = stopName;
+      }
+
+      if (state.roundTrip) {
+        const oneWayTotal = total;
+        const returnLeg = estimateLegPrice(currentFrom, state.origin, vehicle);
+        if (oneWayTotal >= 100) {
+          total += Math.round(returnLeg.price * 0.5 * 100) / 100;
+          roundTripDiscountApplied = true;
+          hasRoundTripWaitNote = true;
+        } else {
+          total += returnLeg.price;
+        }
+        if (returnLeg.estimated) anyEstimated = true;
+      }
+
+      return { total, anyEstimated, roundTripDiscountApplied, hasRoundTripWaitNote };
+    }
+
+    function getFinalPrices() {
+      const disc = Math.max(0, Math.min(100, Number(state.discountPercent) || 0));
+      const factor = 1 - disc / 100;
+      const result = {};
+      let anyEstimated = false;
+      let anyRoundTripWaitNote = false;
+
+      VEHICLES.forEach(v => {
+        const calc = calculateOfficialForVehicle(v);
+        if (calc.anyEstimated) anyEstimated = true;
+        if (calc.hasRoundTripWaitNote) anyRoundTripWaitNote = true;
+        const subtotal = calc.total;
+        const discounted = Math.round(subtotal * factor * 100) / 100;
+        const hasCustom = state.customPrices && state.customPrices[v] !== null && state.customPrices[v] !== "" && !isNaN(Number(state.customPrices[v]));
+        const finalVal = hasCustom ? Number(state.customPrices[v]) : discounted;
+        result[v] = {
+          subtotal,
+          discounted,
+          finalVal,
+          hasDiscount: disc > 0 && !hasCustom && subtotal !== discounted,
+          roundTripDiscountApplied: calc.roundTripDiscountApplied,
+          hasRoundTripWaitNote: calc.hasRoundTripWaitNote
+        };
+      });
+
+      return { tiers: result, anyEstimated, anyRoundTripWaitNote, discountPercent: disc };
+    }
+
+    // =========================================================================
+    // 8. RENDERIZADO DE UI Y COTIZACIONES
+    // =========================================================================
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const resultsDropdown = document.getElementById("resultsDropdown");
+    const zoneSelect = document.getElementById("zoneSelect");
+    const zoneDestSelect = document.getElementById("zoneDestSelect");
+
+    function populateZoneSelectors() {
+      const activeDests = INDEXED_DESTINATIONS.filter(d => !d.disabled);
+      const zones = [...new Set(activeDests.map(d => d.zone))];
+      zoneSelect.innerHTML = '<option value="">Todas las zonas...</option>';
+      zones.forEach(z => {
+        const opt = document.createElement("option");
+        opt.value = z;
+        opt.textContent = z;
+        zoneSelect.appendChild(opt);
+      });
+      updateZoneDestinations();
+    }
+
+    function updateZoneDestinations() {
+      const selectedZone = zoneSelect.value;
+      const filtered = INDEXED_DESTINATIONS.filter(d => !d.disabled && (!selectedZone || d.zone === selectedZone));
+      zoneDestSelect.innerHTML = '<option value="">Seleccionar lugar...</option>';
+      filtered.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.name;
+        opt.textContent = `${d.name} (US$ ${d.prices.Normal})`;
+        zoneDestSelect.appendChild(opt);
+      });
+    }
+
+    zoneSelect.addEventListener("change", updateZoneDestinations);
+    zoneDestSelect.addEventListener("change", () => {
+      if (zoneDestSelect.value) {
+        addStop(zoneDestSelect.value);
+        zoneDestSelect.value = "";
+      }
+    });
+
+    function resetDiscountAutomatically() {
+      state.discountPercent = 0;
+      const inp = document.getElementById("discountPercentInput");
+      if (inp) inp.value = "";
+    }
+
+    function renderDropdownResults(query, dropdownEl, onSelectCallback) {
+      const q = normalizeText(query);
+      if (!q) {
+        dropdownEl.classList.remove("open");
+        dropdownEl.innerHTML = "";
+        return;
+      }
+
+      const matches = INDEXED_DESTINATIONS
+        .filter(d => !d.disabled && d.searchBlob.includes(q))
+        .slice(0, 35);
+
+      if (matches.length === 0) {
+        dropdownEl.innerHTML = '<div class="result-item"><div class="result-sub">No se encontraron lugares con ese nombre.</div></div>';
+        dropdownEl.classList.add("open");
+        return;
+      }
+
+      dropdownEl.innerHTML = matches.map(d => {
+        const dopNormal = formatDOP(d.prices.Normal);
+        return `
+          <div class="result-item" data-name="${d.name.replace(/"/g, "&quot;")}">
+            <div>
+              <div class="result-name">${d.name}</div>
+              <div class="result-sub">${d.zone} · ${d.ref}</div>
+            </div>
+            <div class="result-prices">
+              $${d.prices.Normal} · $${d.prices.Minivan} · $${d.prices.Luxury}
+              ${dopNormal ? `<div style="color:var(--green); font-size:0.68rem;">Normal: ${dopNormal}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dropdownEl.querySelectorAll(".result-item[data-name]").forEach(item => {
+        item.addEventListener("click", () => {
+          onSelectCallback(item.getAttribute("data-name"));
+        });
+      });
+
+      dropdownEl.classList.add("open");
+    }
+
+    searchInput.addEventListener("input", () => {
+      resetDiscountAutomatically();
+      clearSearchBtn.classList.toggle("visible", searchInput.value.length > 0);
+      renderDropdownResults(searchInput.value, resultsDropdown, (name) => {
+        addStop(name);
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        resultsDropdown.classList.remove("open");
+      });
+      if (state.stops.length > 0) renderQuote();
+    });
+
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) {
+        renderDropdownResults(searchInput.value, resultsDropdown, (name) => {
+          addStop(name);
+          searchInput.value = "";
+          clearSearchBtn.classList.remove("visible");
+          resultsDropdown.classList.remove("open");
+        });
+      }
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      resultsDropdown.classList.remove("open");
+      searchInput.focus();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        resultsDropdown.classList.remove("open");
+      }
+    });
+
+    // Control de Salida
+    const originLabel = document.getElementById("originLabel");
+    const originDrawer = document.getElementById("originDrawer");
+    const toggleOriginBtn = document.getElementById("toggleOriginBtn");
+    const resetOriginBtn = document.getElementById("resetOriginBtn");
+    const originSearchInput = document.getElementById("originSearchInput");
+    const originDropdown = document.getElementById("originDropdown");
+
+    function setOrigin(newOrigin) {
+      state.origin = newOrigin;
+      originLabel.textContent = newOrigin === "HOTEL" ? "Santo Domingo / Hotel" : newOrigin;
+      resetOriginBtn.style.display = newOrigin === "HOTEL" ? "none" : "inline-block";
+
+      document.querySelectorAll("#originQuickChips .chip").forEach(ch => {
+        ch.classList.toggle("active", ch.getAttribute("data-origin") === newOrigin);
+      });
+
+      originDrawer.classList.remove("open");
+      originSearchInput.value = "";
+      originDropdown.classList.remove("open");
+      renderQuote();
+    }
+
+    toggleOriginBtn.addEventListener("click", () => {
+      originDrawer.classList.toggle("open");
+      if (originDrawer.classList.contains("open")) originSearchInput.focus();
+    });
+
+    resetOriginBtn.addEventListener("click", () => setOrigin("HOTEL"));
+
+    document.querySelectorAll("#originQuickChips .chip").forEach(ch => {
+      ch.addEventListener("click", () => setOrigin(ch.getAttribute("data-origin")));
+    });
+
+    originSearchInput.addEventListener("input", () => {
+      renderDropdownResults(originSearchInput.value, originDropdown, (name) => setOrigin(name));
+    });
+
+    // Gestión de destinos (paradas)
+    function addStop(name) {
+      if (!DESTINATION_MAP.has(name)) return;
+      resetDiscountAutomatically();
+      state.stops.push(name);
+      if (name === HOURLY_BASE_NAME && (!state.hourlyHours || state.hourlyHours < 2)) {
+        state.hourlyHours = 2;
+      }
+      state.customPrices = null;
+      document.getElementById("overridePanel").classList.remove("open");
+      renderStops();
+      renderQuote();
+      saveRecentQuote();
+    }
+
+    function removeStop(index) {
+      resetDiscountAutomatically();
+      state.stops.splice(index, 1);
+      state.customPrices = null;
+      renderStops();
+      renderQuote();
+    }
+
+    function startNewQuote() {
+      state.stops = [];
+      state.roundTrip = false;
+      state.hourlyHours = 2;
+      state.customPrices = null;
+      resetDiscountAutomatically();
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      resultsDropdown.classList.remove("open");
+      document.getElementById("overridePanel").classList.remove("open");
+      renderStops();
+      renderQuote();
+      searchInput.focus();
+    }
+
+    document.getElementById("newQuoteBtn").addEventListener("click", startNewQuote);
+
+    function renderStops() {
+      const stopsSection = document.getElementById("stopsSection");
+      const stopsList = document.getElementById("stopsList");
+      const stopsTitle = document.getElementById("stopsTitle");
+      const roundTripBtn = document.getElementById("roundTripBtn");
+      const oneWayBtn = document.getElementById("oneWayBtn");
+      const hoursBox = document.getElementById("hoursBox");
+
+      if (state.stops.length === 0) {
+        stopsSection.classList.remove("active");
+        hoursBox.classList.remove("visible");
+        return;
+      }
+
+      stopsSection.classList.add("active");
+      stopsTitle.textContent = state.stops.length > 1
+        ? `Ruta con ${state.stops.length} paradas`
+        : "Destino seleccionado";
+
+      const hasHourly = state.stops.includes(HOURLY_BASE_NAME);
+      hoursBox.classList.toggle("visible", hasHourly);
+      if (hasHourly) {
+        const h = Math.max(2, Math.min(24, Number(state.hourlyHours) || 2));
+        document.getElementById("hoursSummaryLabel").textContent =
+          h === 2 ? "2 horas (mínimo)" : `${h} horas (2h + ${h - 2}h adic.)`;
+        document.querySelectorAll("#hoursBox .hour-chip[data-hours]").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-hours")) === h);
+        });
+      }
+
+      stopsList.innerHTML = state.stops.map((name, idx) => {
+        const extraLabel = name === HOURLY_BASE_NAME ? ` (${state.hourlyHours}h)` : "";
+        return `
+          <div class="stop-item">
+            <div>
+              ${state.stops.length > 1 ? `<span class="stop-badge">${idx + 1}</span>` : ""}
+              <strong>${name}${extraLabel}</strong>
+            </div>
+            <button type="button" class="stop-remove" data-idx="${idx}" title="Quitar">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      stopsList.querySelectorAll(".stop-remove").forEach(btn => {
+        btn.addEventListener("click", () => removeStop(Number(btn.getAttribute("data-idx"))));
+      });
+
+      const allEligible = state.stops.every(name => {
+        const d = DESTINATION_MAP.get(name);
+        if (!d || d.roundTripEligible === false) return false;
+        if (name === HOURLY_BASE_NAME || name === HOURLY_EXTRA_NAME) return false;
+        if (/(por hora|día completo|dia completo|full day)/i.test(name)) return false;
+        return true;
+      });
+
+      if (!allEligible && state.roundTrip) {
+        state.roundTrip = false;
+      }
+
+      roundTripBtn.disabled = !allEligible;
+      oneWayBtn.classList.toggle("active", !state.roundTrip);
+      roundTripBtn.classList.toggle("active", state.roundTrip);
+    }
+
+    // Controles de horas para Servicio de Taxi por Hora
+    function setHourlyHours(newHours) {
+      state.hourlyHours = Math.max(2, Math.min(24, Number(newHours) || 2));
+      state.customPrices = null;
+      renderStops();
+      renderQuote();
+    }
+
+    document.querySelectorAll("#hoursBox .hour-chip[data-hours]").forEach(btn => {
+      btn.addEventListener("click", () => setHourlyHours(Number(btn.getAttribute("data-hours"))));
+    });
+    document.getElementById("hourMinusBtn").addEventListener("click", () => setHourlyHours(state.hourlyHours - 1));
+    document.getElementById("hourPlusBtn").addEventListener("click", () => setHourlyHours(state.hourlyHours + 1));
+
+    document.getElementById("clearStopsBtn").addEventListener("click", () => {
+      state.stops = [];
+      state.roundTrip = false;
+      state.hourlyHours = 2;
+      state.customPrices = null;
+      resetDiscountAutomatically();
+      renderStops();
+      renderQuote();
+    });
+
+    document.getElementById("oneWayBtn").addEventListener("click", () => {
+      state.roundTrip = false;
+      state.customPrices = null;
+      renderStops();
+      renderQuote();
+    });
+
+    document.getElementById("roundTripBtn").addEventListener("click", () => {
+      if (document.getElementById("roundTripBtn").disabled) return;
+      state.roundTrip = true;
+      state.customPrices = null;
+      renderStops();
+      renderQuote();
+    });
+
+    document.getElementById("addStopFocusBtn").addEventListener("click", () => {
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // Descuento manual numérico (%)
+    const discountPercentInput = document.getElementById("discountPercentInput");
+    discountPercentInput.addEventListener("input", () => {
+      let clean = discountPercentInput.value.replace(/[^0-9.]/g, "");
+      const parts = clean.split(".");
+      if (parts.length > 2) clean = parts[0] + "." + parts.slice(1).join("");
+      if (clean !== discountPercentInput.value) discountPercentInput.value = clean;
+      let val = parseFloat(clean);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > 100) {
+        val = 100;
+        discountPercentInput.value = "100";
+      }
+      state.discountPercent = val;
+      renderQuote();
+    });
+
+    document.getElementById("clearDiscountBtn").addEventListener("click", () => {
+      resetDiscountAutomatically();
+      renderQuote();
+    });
+
+    // Ajuste manual de precios
+    const toggleOverrideBtn = document.getElementById("toggleOverrideBtn");
+    const overridePanel = document.getElementById("overridePanel");
+    const ovNormal = document.getElementById("ovNormal");
+    const ovMinivan = document.getElementById("ovMinivan");
+    const ovLuxury = document.getElementById("ovLuxury");
+
+    toggleOverrideBtn.addEventListener("click", () => {
+      overridePanel.classList.toggle("open");
+      if (overridePanel.classList.contains("open")) {
+        const calc = getFinalPrices().tiers;
+        ovNormal.value = calc.Normal.finalVal;
+        ovMinivan.value = calc.Minivan.finalVal;
+        ovLuxury.value = calc.Luxury.finalVal;
+      }
+    });
+
+    [ovNormal, ovMinivan, ovLuxury].forEach(inp => {
+      inp.addEventListener("input", () => {
+        state.customPrices = {
+          Normal: ovNormal.value,
+          Minivan: ovMinivan.value,
+          Luxury: ovLuxury.value
+        };
+        renderQuote();
+      });
+    });
+
+    document.getElementById("resetOverrideBtn").addEventListener("click", () => {
+      state.customPrices = null;
+      const calc = getFinalPrices().tiers;
+      ovNormal.value = calc.Normal.finalVal;
+      ovMinivan.value = calc.Minivan.finalVal;
+      ovLuxury.value = calc.Luxury.finalVal;
+      renderQuote();
+    });
+
+    // Tasa RD$ y persistencia 24h
+    const exchangeRateInput = document.getElementById("exchangeRateInput");
+    const rateTimestampText = document.getElementById("rateTimestampText");
+    const rateStaleWarning = document.getElementById("rateStaleWarning");
+
+    function loadSavedExchangeRate() {
+      try {
+        const savedRate = localStorage.getItem(STORAGE_KEYS.RATE);
+        const savedTs = localStorage.getItem(STORAGE_KEYS.RATE_TS);
+        if (savedRate && !isNaN(Number(savedRate)) && Number(savedRate) > 0) {
+          state.exchangeRate = Number(savedRate);
+          state.exchangeRateTs = savedTs ? Number(savedTs) : Date.now();
+          exchangeRateInput.value = state.exchangeRate;
+        }
+      } catch (e) {}
+      updateRateStatusUI();
+    }
+
+    function updateRateStatusUI() {
+      if (!state.exchangeRate || state.exchangeRate <= 0) {
+        rateTimestampText.textContent = "Sin tasa guardada";
+        rateStaleWarning.style.display = "none";
+        return;
+      }
+      if (state.exchangeRateTs) {
+        const d = new Date(state.exchangeRateTs);
+        const day = String(d.getDate()).padStart(2, "0");
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const hours = String(d.getHours()).padStart(2, "0");
+        const mins = String(d.getMinutes()).padStart(2, "0");
+        rateTimestampText.textContent = `Guardada: ${day}/${month} · ${hours}:${mins}`;
+        const ageMs = Date.now() - state.exchangeRateTs;
+        rateStaleWarning.style.display = ageMs > 24 * 60 * 60 * 1000 ? "block" : "none";
+      }
+    }
+
+    exchangeRateInput.addEventListener("input", () => {
+      const val = parseFloat(exchangeRateInput.value);
+      if (!isNaN(val) && val > 0) {
+        state.exchangeRate = val;
+        state.exchangeRateTs = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEYS.RATE, String(val));
+          localStorage.setItem(STORAGE_KEYS.RATE_TS, String(state.exchangeRateTs));
+        } catch (e) {}
+      } else {
+        state.exchangeRate = null;
+        state.exchangeRateTs = null;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.RATE);
+          localStorage.removeItem(STORAGE_KEYS.RATE_TS);
+        } catch (e) {}
+      }
+      updateRateStatusUI();
+      renderQuote();
+    });
+
+    document.getElementById("clearRateBtn").addEventListener("click", () => {
+      exchangeRateInput.value = "";
+      state.exchangeRate = null;
+      state.exchangeRateTs = null;
+      try {
+        localStorage.removeItem(STORAGE_KEYS.RATE);
+        localStorage.removeItem(STORAGE_KEYS.RATE_TS);
+      } catch (e) {}
+      updateRateStatusUI();
+      renderQuote();
+    });
+
+    // Método de pago
+    const payCashBtn = document.getElementById("payCashBtn");
+    const payCardBtn = document.getElementById("payCardBtn");
+    const cardWarningBox = document.getElementById("cardWarningBox");
+
+    payCashBtn.addEventListener("click", () => {
+      state.paymentMethod = "cash";
+      payCashBtn.classList.add("active");
+      payCardBtn.classList.remove("active");
+      cardWarningBox.classList.remove("visible");
+      renderQuote();
+    });
+
+    payCardBtn.addEventListener("click", () => {
+      state.paymentMethod = "card";
+      payCardBtn.classList.add("active");
+      payCashBtn.classList.remove("active");
+      cardWarningBox.classList.add("visible");
+      renderQuote();
+    });
+
+    // Idioma WhatsApp
+    const langEsBtn = document.getElementById("langEsBtn");
+    const langEnBtn = document.getElementById("langEnBtn");
+
+    langEsBtn.addEventListener("click", () => {
+      state.lang = "es";
+      langEsBtn.classList.add("active");
+      langEnBtn.classList.remove("active");
+      renderQuote();
+    });
+
+    langEnBtn.addEventListener("click", () => {
+      state.lang = "en";
+      langEnBtn.classList.add("active");
+      langEsBtn.classList.remove("active");
+      renderQuote();
+    });
+
+    function formatStopDisplay(stopName, lang) {
+      if (stopName === HOURLY_BASE_NAME) {
+        const h = Math.max(2, Math.min(24, Number(state.hourlyHours) || 2));
+        return lang === "es"
+          ? `Servicio de Taxi por Hora (${h} horas)`
+          : `Hourly Taxi Service (${h} hours)`;
+      }
+      return stopName;
+    }
+
+    function buildWhatsAppMessage(pricesObj) {
+      const isEs = state.lang === "es";
+      const originText = state.origin === "HOTEL"
+        ? (isEs ? "Santo Domingo / Hotel" : "Santo Domingo / Hotel")
+        : state.origin;
+
+      const stopsFormatted = state.stops.map(s => formatStopDisplay(s, state.lang));
+      const destText = stopsFormatted.join(" → ");
+      const tripTypeText = state.roundTrip
+        ? (isEs ? "Ida y vuelta" : "Round trip")
+        : (isEs ? "Una vía (Ida)" : "One way");
+
+      const lines = [];
+      if (isEs) {
+        lines.push("🚕 *Tarifas Oficiales de Traslado (ASOTATUR)*");
+        lines.push(`📍 *Salida:* ${originText}`);
+        lines.push(`🏁 *Destino:* ${destText}`);
+        lines.push(`🔄 *Modalidad:* ${tripTypeText}`);
+        if (pricesObj.discountPercent > 0) {
+          lines.push(`🏷️ *Descuento aplicado:* ${formatMoney(pricesObj.discountPercent)} % sobre el total`);
+        }
+        lines.push("");
+        VEHICLES.forEach(v => {
+          const usd = pricesObj.tiers[v].finalVal;
+          const dop = formatDOP(usd);
+          const label = v === "Luxury" ? "Luxury" : v;
+          lines.push(`• *${label}:* US$ ${formatMoney(usd)}${dop ? ` (aprox. ${dop})` : ""}`);
+        });
+        if (state.exchangeRate && state.exchangeRate > 0) {
+          lines.push(`_Tasa de referencia: 1 US$ = RD$ ${formatMoney(state.exchangeRate)}_`);
+        }
+        if (pricesObj.anyRoundTripWaitNote) {
+          lines.push("");
+          lines.push("⏳ *Nota sobre espera (Ida y vuelta):* Incluye *2 horas de espera* sin cambio de tarifa. A partir de ahí se cobra *US$ 20* por hora adicional.");
+        }
+        if (state.paymentMethod === "card") {
+          lines.push("");
+          lines.push("⚠️ *Nota sobre pago con tarjeta:* Se aplicará un cargo adicional de entre *4 % y 7 %*, dependiendo de la plataforma o POS utilizado (CardNET, AZUL, Billet, MIO, etc.).");
+        }
+      } else {
+        lines.push("🚕 *Official Transfer Rates (ASOTATUR)*");
+        lines.push(`📍 *Pickup:* ${originText}`);
+        lines.push(`🏁 *Destination:* ${destText}`);
+        lines.push(`🔄 *Trip Type:* ${tripTypeText}`);
+        if (pricesObj.discountPercent > 0) {
+          lines.push(`🏷️ *Discount applied:* ${formatMoney(pricesObj.discountPercent)}% off total`);
+        }
+        lines.push("");
+        VEHICLES.forEach(v => {
+          const usd = pricesObj.tiers[v].finalVal;
+          const dop = formatDOP(usd);
+          const label = v === "Luxury" ? "Luxury" : v;
+          lines.push(`• *${label}:* US$ ${formatMoney(usd)}${dop ? ` (approx. ${dop})` : ""}`);
+        });
+        if (state.exchangeRate && state.exchangeRate > 0) {
+          lines.push(`_Reference rate: 1 US$ = RD$ ${formatMoney(state.exchangeRate)}_`);
+        }
+        if (pricesObj.anyRoundTripWaitNote) {
+          lines.push("");
+          lines.push("⏳ *Waiting time notice (Round trip):* Includes *2 hours of waiting time* with no rate change. After that, each additional hour is *US$ 20*.");
+        }
+        if (state.paymentMethod === "card") {
+          lines.push("");
+          lines.push("⚠️ *Card payment notice:* An additional processing fee between *4% and 7%* applies depending on the payment terminal/platform used (CardNET, AZUL, Billet, MIO, etc.).");
+        }
+      }
+
+      return lines.join("\n");
+    }
+
+    function renderQuote() {
+      const emptyStateHint = document.getElementById("emptyStateHint");
+      const quoteContent = document.getElementById("quoteContent");
+
+      if (state.stops.length === 0) {
+        emptyStateHint.style.display = "block";
+        quoteContent.style.display = "none";
+        return;
+      }
+
+      emptyStateHint.style.display = "none";
+      quoteContent.style.display = "block";
+
+      const routeSummaryTitle = document.getElementById("routeSummaryTitle");
+      const originShort = state.origin === "HOTEL" ? "Santo Domingo" : state.origin;
+      const stopsFormatted = state.stops.map(s => formatStopDisplay(s, "es"));
+      routeSummaryTitle.textContent = `${originShort} → ${stopsFormatted.join(" → ")}${state.roundTrip ? " (Ida y vuelta)" : ""}`;
+
+      const pricesObj = getFinalPrices();
+
+      VEHICLES.forEach(v => {
+        const tierData = pricesObj.tiers[v];
+        const usdEl = document.getElementById(`usd${v}`);
+        const dopEl = document.getElementById(`dop${v}`);
+        const origEl = document.getElementById(`orig${v}`);
+
+        if (origEl) {
+          origEl.textContent = tierData.hasDiscount ? `US$ ${formatMoney(tierData.subtotal)}` : "";
+        }
+        usdEl.textContent = `US$ ${formatMoney(tierData.finalVal)}`;
+        dopEl.textContent = formatDOP(tierData.finalVal);
+      });
+
+      const estimationNote = document.getElementById("estimationNote");
+      if (pricesObj.anyEstimated) {
+        estimationNote.style.display = "block";
+        estimationNote.textContent = "ℹ️ Ruta combinada / salida personalizada: tarifa calculada proporcionalmente según zonas oficiales.";
+      } else {
+        estimationNote.style.display = "none";
+      }
+
+      const roundTripWaitNote = document.getElementById("roundTripWaitNote");
+      if (roundTripWaitNote) {
+        if (pricesObj.anyRoundTripWaitNote) {
+          roundTripWaitNote.style.display = "block";
+          roundTripWaitNote.textContent = "⏳ Ida y vuelta (servicios desde US$ 100): incluye 2 horas de espera sin cambio de tarifa. A partir de ahí se cobra US$ 20 por hora adicional.";
+        } else {
+          roundTripWaitNote.style.display = "none";
+        }
+      }
+
+      document.getElementById("quotePreviewBox").textContent = buildWhatsAppMessage(pricesObj);
+      document.getElementById("copyQuoteBtn").textContent =
+        state.lang === "es" ? "📋 Copiar tarifas" : "📋 Copy rates (EN)";
+    }
+
+    // Copiar tarifa individual al tocar una tarjeta
+    document.querySelectorAll(".price-card").forEach(card => {
+      card.addEventListener("click", () => {
+        if (state.stops.length === 0) return;
+        const tier = card.getAttribute("data-tier");
+        const pricesObj = getFinalPrices();
+        const usd = pricesObj.tiers[tier].finalVal;
+        const dop = formatDOP(usd);
+        const destText = state.stops.map(s => formatStopDisplay(s, state.lang)).join(" → ");
+        const tripText = state.roundTrip
+          ? (state.lang === "es" ? "Ida y vuelta" : "Round trip")
+          : (state.lang === "es" ? "Una vía" : "One way");
+        const discText = pricesObj.discountPercent > 0
+          ? (state.lang === "es" ? ` · Desc. ${formatMoney(pricesObj.discountPercent)}%` : ` · ${formatMoney(pricesObj.discountPercent)}% off`)
+          : "";
+        const text = `🚕 ${destText} (${tripText}${discText}) · ${tier}: US$ ${formatMoney(usd)}${dop ? ` (${dop})` : ""}`;
+        copyToClipboard(text, `Tarifa ${tier} copiada`);
+      });
+    });
+
+    document.getElementById("copyQuoteBtn").addEventListener("click", () => {
+      const text = document.getElementById("quotePreviewBox").textContent;
+      copyToClipboard(text, state.lang === "es" ? "Cotización copiada" : "Quote copied");
+    });
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // =========================================================================
+    // 9. HISTORIAL RECIENTE (HASTA 5 COTIZACIONES)
+    // =========================================================================
+    function getRecentQuotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.RECENT_QUOTES);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecentQuote() {
+      if (state.stops.length === 0) return;
+      const list = getRecentQuotes();
+      const key = `${state.origin}|${state.stops.join(",")}|${state.roundTrip}`;
+      const filtered = list.filter(item => item.key !== key);
+      filtered.unshift({
+        key,
+        origin: state.origin,
+        stops: [...state.stops],
+        roundTrip: state.roundTrip
+      });
+      const trimmed = filtered.slice(0, 5);
+      try {
+        localStorage.setItem(STORAGE_KEYS.RECENT_QUOTES, JSON.stringify(trimmed));
+      } catch (e) {}
+      renderRecentQuotes();
+    }
+
+    function renderRecentQuotes() {
+      const list = getRecentQuotes();
+      const recentBox = document.getElementById("recentBox");
+      const recentList = document.getElementById("recentList");
+      const recentCountLabel = document.getElementById("recentCountLabel");
+
+      if (list.length === 0) {
+        recentBox.classList.remove("has-items");
+        return;
+      }
+
+      recentBox.classList.add("has-items");
+      recentCountLabel.textContent = `🕒 Recientes (${list.length})`;
+      recentList.innerHTML = list.map((item, idx) => {
+        const origPrefix = item.origin === "HOTEL" ? "" : `${item.origin} → `;
+        const label = `${origPrefix}${item.stops.join(" → ")}${item.roundTrip ? " (I/V)" : ""}`;
+        return `<button type="button" class="recent-chip" data-ridx="${idx}" title="${label.replace(/"/g, "&quot;")}">${label}</button>`;
+      }).join("");
+
+      recentList.querySelectorAll(".recent-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = list[Number(btn.getAttribute("data-ridx"))];
+          if (!item) return;
+          resetDiscountAutomatically();
+          setOrigin(item.origin);
+          state.stops = [...item.stops];
+          state.roundTrip = Boolean(item.roundTrip);
+          state.customPrices = null;
+          renderStops();
+          renderQuote();
+        });
+      });
+    }
+
+    document.getElementById("clearRecentBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.RECENT_QUOTES);
+      } catch (e) {}
+      renderRecentQuotes();
+    });
+
+    // =========================================================================
+    // 10. PANEL ADMINISTRADOR (PIN NUMÉRICO PIN + EDICIÓN + MASIVO + BACKUP)
+    // =========================================================================
+    const adminHeaderBtn = document.getElementById("adminHeaderBtn");
+    const adminPinModal = document.getElementById("adminPinModal");
+    const adminPanelModal = document.getElementById("adminPanelModal");
+    const pinErrorMsg = document.getElementById("pinErrorMsg");
+
+    function updatePinDotsUI() {
+      const dots = document.querySelectorAll("#pinDots .pin-dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("filled", idx < state.adminPinBuffer.length);
+      });
+    }
+
+    function openPinModal() {
+      state.adminPinBuffer = "";
+      pinErrorMsg.textContent = "";
+      updatePinDotsUI();
+      adminPinModal.classList.add("open");
+    }
+
+    function closePinModal() {
+      state.adminPinBuffer = "";
+      updatePinDotsUI();
+      adminPinModal.classList.remove("open");
+    }
+
+    function enterAdminMode() {
+      state.isAdmin = true;
+      adminHeaderBtn.textContent = "Salir de Admin";
+      adminHeaderBtn.classList.add("admin-active");
+      closePinModal();
+      refreshAdminViews();
+      adminPanelModal.classList.add("open");
+    }
+
+    function exitAdminMode() {
+      state.isAdmin = false;
+      adminHeaderBtn.textContent = "Admin";
+      adminHeaderBtn.classList.remove("admin-active");
+      adminPanelModal.classList.remove("open");
+      showToast("Modo Administrador cerrado");
+    }
+
+    adminHeaderBtn.addEventListener("click", () => {
+      if (state.isAdmin) {
+        exitAdminMode();
+      } else {
+        openPinModal();
+      }
+    });
+
+    document.getElementById("closePinModalBtn").addEventListener("click", closePinModal);
+    document.getElementById("exitAdminBtn").addEventListener("click", exitAdminMode);
+
+    async function verifyAdminPin() {
+      if (state.adminPinBuffer.length < 4) {
+        pinErrorMsg.textContent = "Ingresa los 4 dígitos.";
+        return;
+      }
+      const digest = await sha256Salted(state.adminPinBuffer);
+      if (digest === _ADMIN_HASH) {
+        enterAdminMode();
+      } else {
+        pinErrorMsg.textContent = "PIN incorrecto.";
+        state.adminPinBuffer = "";
+        updatePinDotsUI();
+      }
+    }
+
+    document.querySelectorAll("#adminNumpad .num-key[data-digit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.adminPinBuffer.length >= 4) return;
+        state.adminPinBuffer += btn.getAttribute("data-digit");
+        pinErrorMsg.textContent = "";
+        updatePinDotsUI();
+        if (state.adminPinBuffer.length === 4) {
+          verifyAdminPin();
+        }
+      });
+    });
+
+    document.getElementById("pinClearBtn").addEventListener("click", () => {
+      state.adminPinBuffer = state.adminPinBuffer.slice(0, -1);
+      pinErrorMsg.textContent = "";
+      updatePinDotsUI();
+    });
+
+    document.getElementById("pinSubmitBtn").addEventListener("click", verifyAdminPin);
+
+    // Pestañas del Panel Admin
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = btn.getAttribute("data-tab");
+        const target = document.getElementById(tabId);
+        if (target) target.classList.add("active");
+        if (tabId === "tabSecurity") refreshIpLogsView();
+      });
+    });
+
+    function pushAdminUndoSnapshot() {
+      state.adminUndoStack.push(JSON.stringify(LIVE_DESTINATIONS));
+      if (state.adminUndoStack.length > 20) state.adminUndoStack.shift();
+      document.getElementById("adminUndoBtn").disabled = state.adminUndoStack.length === 0;
+    }
+
+    function persistLocalDestinations() {
+      rebuildDestinationIndex(LIVE_DESTINATIONS);
+      try {
+        localStorage.setItem(STORAGE_KEYS.BACKUP_DESTS, JSON.stringify(LIVE_DESTINATIONS));
+      } catch (e) {}
+      populateZoneSelectors();
+      renderStops();
+      renderQuote();
+    }
+
+    document.getElementById("adminUndoBtn").addEventListener("click", () => {
+      if (state.adminUndoStack.length === 0) return;
+      const prevRaw = state.adminUndoStack.pop();
+      document.getElementById("adminUndoBtn").disabled = state.adminUndoStack.length === 0;
+      try {
+        LIVE_DESTINATIONS = JSON.parse(prevRaw);
+        persistLocalDestinations();
+        refreshAdminViews();
+        showToast("Último cambio deshecho");
+      } catch (e) {}
+    });
+
+    function refreshAdminViews() {
+      const zones = [...new Set(LIVE_DESTINATIONS.map(d => d.zone).filter(Boolean))];
+      const datalist = document.getElementById("adminZonesDatalist");
+      const bulkZoneFilter = document.getElementById("bulkZoneFilter");
+      if (datalist) {
+        datalist.innerHTML = zones.map(z => `<option value="${z.replace(/"/g, "&quot;")}"></option>`).join("");
+      }
+      if (bulkZoneFilter) {
+        const cur = bulkZoneFilter.value;
+        bulkZoneFilter.innerHTML = '<option value="">Todas las zonas</option>' +
+          zones.map(z => `<option value="${z.replace(/"/g, "&quot;")}">${z}</option>`).join("");
+        bulkZoneFilter.value = cur;
+      }
+      renderAdminList();
+      updateBulkPreview();
+    }
+
+    function renderAdminList() {
+      const q = normalizeText(document.getElementById("adminSearchInput").value);
+      const listEl = document.getElementById("adminResultsList");
+      const countEl = document.getElementById("adminCountLabel");
+
+      const filtered = INDEXED_DESTINATIONS.filter(d => !q || d.searchBlob.includes(q));
+      const shown = filtered.slice(0, 40);
+      countEl.textContent = `Mostrando ${shown.length} de ${filtered.length} destinos (Total: ${INDEXED_DESTINATIONS.length})`;
+
+      listEl.innerHTML = shown.map(d => {
+        const isDisabled = Boolean(d.disabled);
+        return `
+          <div class="admin-item-card" data-id="${d.id}" style="${isDisabled ? "opacity:0.65;" : ""}">
+            <div class="admin-item-top">
+              <div>
+                <strong>${d.name}</strong> ${isDisabled ? '<span style="color:var(--danger); font-size:0.72rem;">(Deshabilitado)</span>' : ""}
+                <div style="font-size:0.72rem; color:var(--muted);">${d.zone} · ${d.ref}</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" class="mini-btn secondary adm-toggle-btn" data-id="${d.id}">
+                  ${isDisabled ? "Activar" : "Ocultar"}
+                </button>
+                <button type="button" class="mini-btn secondary adm-del-btn" data-id="${d.id}" style="color:var(--danger);">🗑️</button>
+              </div>
+            </div>
+            <div class="admin-price-inputs">
+              <div>
+                <label>Normal (US$)</label>
+                <input type="number" class="adm-p-inp" data-id="${d.id}" data-tier="Normal" min="0" step="1" value="${d.prices.Normal}" />
+              </div>
+              <div>
+                <label>Minivan (US$)</label>
+                <input type="number" class="adm-p-inp" data-id="${d.id}" data-tier="Minivan" min="0" step="1" value="${d.prices.Minivan}" />
+              </div>
+              <div>
+                <label>Luxury (US$)</label>
+                <input type="number" class="adm-p-inp" data-id="${d.id}" data-tier="Luxury" min="0" step="1" value="${d.prices.Luxury}" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".adm-p-inp").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const id = Number(inp.getAttribute("data-id"));
+          const tier = inp.getAttribute("data-tier");
+          const val = parseFloat(inp.value);
+          if (isNaN(val) || val < 0 || !LIVE_DESTINATIONS[id]) return;
+          pushAdminUndoSnapshot();
+          LIVE_DESTINATIONS[id].prices[tier] = val;
+          persistLocalDestinations();
+          showToast("Precio actualizado localmente");
+        });
+      });
+
+      listEl.querySelectorAll(".adm-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          if (!LIVE_DESTINATIONS[id]) return;
+          pushAdminUndoSnapshot();
+          LIVE_DESTINATIONS[id].disabled = !LIVE_DESTINATIONS[id].disabled;
+          persistLocalDestinations();
+          renderAdminList();
+          showToast(LIVE_DESTINATIONS[id].disabled ? "Destino ocultado" : "Destino activado");
+        });
+      });
+
+      listEl.querySelectorAll(".adm-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          if (!LIVE_DESTINATIONS[id]) return;
+          pushAdminUndoSnapshot();
+          LIVE_DESTINATIONS.splice(id, 1);
+          persistLocalDestinations();
+          renderAdminList();
+          showToast("Destino eliminado");
+        });
+      });
+    }
+
+    document.getElementById("adminSearchInput").addEventListener("input", renderAdminList);
+
+    // Tab 2: Nuevo Lugar
+    document.getElementById("createNewDestBtn").addEventListener("click", () => {
+      const name = document.getElementById("newDestName").value.trim();
+      const zone = document.getElementById("newDestZone").value.trim();
+      const ref = document.getElementById("newDestRef").value.trim() || zone;
+      const isLocal = document.getElementById("newDestLocal").value === "true";
+      const roundTripEligible = document.getElementById("newDestRoundTrip").checked;
+      const pN = parseFloat(document.getElementById("newPriceNormal").value);
+      const pM = parseFloat(document.getElementById("newPriceMinivan").value);
+      const pL = parseFloat(document.getElementById("newPriceLuxury").value);
+
+      if (!name || !zone || isNaN(pN) || isNaN(pM) || isNaN(pL) || pN <= 0 || pM <= 0 || pL <= 0) {
+        showToast("Completa nombre, zona y precios válidos");
+        return;
+      }
+
+      pushAdminUndoSnapshot();
+      LIVE_DESTINATIONS.unshift({
+        name,
+        zone,
+        ref,
+        local: isLocal,
+        prices: { Normal: pN, Minivan: pM, Luxury: pL },
+        roundTripEligible
+      });
+      persistLocalDestinations();
+      refreshAdminViews();
+
+      document.getElementById("newDestName").value = "";
+      document.getElementById("newDestRef").value = "";
+      document.getElementById("newPriceNormal").value = "";
+      document.getElementById("newPriceMinivan").value = "";
+      document.getElementById("newPriceLuxury").value = "";
+      showToast("Nuevo destino agregado");
+    });
+
+    // Tab 3: Edición Masiva / Por Rango
+    const bulkVehicle = document.getElementById("bulkVehicle");
+    const bulkMode = document.getElementById("bulkMode");
+    const bulkFromPrice = document.getElementById("bulkFromPrice");
+    const bulkToPrice = document.getElementById("bulkToPrice");
+    const bulkToWrap = document.getElementById("bulkToWrap");
+    const bulkFromLabel = document.getElementById("bulkFromLabel");
+    const bulkActionType = document.getElementById("bulkActionType");
+    const bulkTargetValue = document.getElementById("bulkTargetValue");
+    const bulkTargetLabel = document.getElementById("bulkTargetLabel");
+    const bulkZoneFilter = document.getElementById("bulkZoneFilter");
+    const bulkPreviewBox = document.getElementById("bulkPreviewBox");
+
+    bulkMode.addEventListener("change", () => {
+      const isRange = bulkMode.value === "range";
+      bulkToWrap.style.display = isRange ? "block" : "none";
+      bulkFromLabel.textContent = isRange ? "Desde precio actual (US$)" : "Precio actual exacto (US$)";
+      updateBulkPreview();
+    });
+
+    bulkActionType.addEventListener("change", () => {
+      bulkTargetLabel.textContent = bulkActionType.value === "set"
+        ? "Nuevo precio (US$)"
+        : "Monto a sumar o restar (+/- US$)";
+      updateBulkPreview();
+    });
+
+    function computeBulkMatches() {
+      const vTarget = bulkVehicle.value;
+      const mode = bulkMode.value;
+      const fromVal = parseFloat(bulkFromPrice.value);
+      const toVal = parseFloat(bulkToPrice.value);
+      const action = bulkActionType.value;
+      const targetVal = parseFloat(bulkTargetValue.value);
+      const zoneF = bulkZoneFilter.value;
+
+      if (isNaN(fromVal) || isNaN(targetVal)) return null;
+      if (mode === "range" && isNaN(toVal)) return null;
+
+      const tiers = vTarget === "ALL" ? VEHICLES : [vTarget];
+      let matchedDestinations = 0;
+      let matchedFields = 0;
+
+      LIVE_DESTINATIONS.forEach(d => {
+        if (zoneF && d.zone !== zoneF) return;
+        let destTouched = false;
+        tiers.forEach(t => {
+          const cur = Number(d.prices[t]);
+          const isMatch = mode === "exact"
+            ? cur === fromVal
+            : cur >= Math.min(fromVal, toVal) && cur <= Math.max(fromVal, toVal);
+          if (isMatch) {
+            destTouched = true;
+            matchedFields++;
+          }
+        });
+        if (destTouched) matchedDestinations++;
+      });
+
+      return { tiers, mode, fromVal, toVal, action, targetVal, zoneF, matchedDestinations, matchedFields };
+    }
+
+    function updateBulkPreview() {
+      const info = computeBulkMatches();
+      if (!info) {
+        bulkPreviewBox.textContent = "Completa los valores para previsualizar cuántos destinos cambiarán.";
+        return;
+      }
+      bulkPreviewBox.innerHTML = `Vista previa: se actualizarán <strong>${info.matchedDestinations} destinos</strong> (${info.matchedFields} tarifas).`;
+    }
+
+    [bulkVehicle, bulkFromPrice, bulkToPrice, bulkTargetValue, bulkZoneFilter].forEach(el => {
+      el.addEventListener("input", updateBulkPreview);
+      el.addEventListener("change", updateBulkPreview);
+    });
+
+    document.getElementById("applyBulkBtn").addEventListener("click", () => {
+      const info = computeBulkMatches();
+      if (!info || info.matchedFields === 0) {
+        showToast("No hay destinos que coincidan con ese filtro");
+        return;
+      }
+      pushAdminUndoSnapshot();
+      LIVE_DESTINATIONS.forEach(d => {
+        if (info.zoneF && d.zone !== info.zoneF) return;
+        info.tiers.forEach(t => {
+          const cur = Number(d.prices[t]);
+          const isMatch = info.mode === "exact"
+            ? cur === info.fromVal
+            : cur >= Math.min(info.fromVal, info.toVal) && cur <= Math.max(info.fromVal, info.toVal);
+          if (isMatch) {
+            const next = info.action === "set" ? info.targetVal : Math.max(0, cur + info.targetVal);
+            d.prices[t] = next;
+          }
+        });
+      });
+      persistLocalDestinations();
+      refreshAdminViews();
+      showToast(`Actualizados ${info.matchedDestinations} destinos`);
+    });
+
+    // Tab 4: Exportar / Importar JSON / Restaurar Base / Cerrar sesión Portal
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(LIVE_DESTINATIONS, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `asotatur-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON descargado");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].name || !parsed[0].prices) {
+            showToast("Archivo JSON inválido");
+            return;
+          }
+          pushAdminUndoSnapshot();
+          LIVE_DESTINATIONS = parsed;
+          persistLocalDestinations();
+          refreshAdminViews();
+          showToast(`Importados ${parsed.length} destinos`);
+        } catch (err) {
+          showToast("Error leyendo el JSON");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetFactoryVaultBtn").addEventListener("click", () => {
+      const base = typeof window.getBaseTarifasVault === "function" ? window.getBaseTarifasVault() : window.DESTINATIONS;
+      if (!Array.isArray(base) || base.length === 0) return;
+      pushAdminUndoSnapshot();
+      LIVE_DESTINATIONS = JSON.parse(JSON.stringify(base));
+      persistLocalDestinations();
+      refreshAdminViews();
+      showToast("Tarifas base restauradas");
+    });
+
+    document.getElementById("lockPortalSessionBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PORTAL_AUTH);
+      } catch (e) {}
+      exitAdminMode();
+      checkPortalSession();
+      showToast("Sesión cerrada");
+    });
+
+    // Tab 5: Seguridad (Cambiar código del portal / PIN Admin / Registro de IPs)
+    async function refreshIpLogsView() {
+      const listEl = document.getElementById("ipLogsList");
+      if (listEl) listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">Cargando accesos...</div>`;
+      if (typeof window.__firebaseBridge.loadIpLogs === "function") {
+        try {
+          const entries = await window.__firebaseBridge.loadIpLogs();
+          renderIpLogs(entries);
+          return;
+        } catch (e) {}
+      }
+      renderIpLogs(loadLocalIpLogs());
+    }
+
+    document.getElementById("savePortalCodeBtn").addEventListener("click", async () => {
+      const c1 = (document.getElementById("newPortalCodeInput").value || "").trim().toUpperCase();
+      const c2 = (document.getElementById("confirmPortalCodeInput").value || "").trim().toUpperCase();
+      if (!c1 || c1.length < 4) {
+        showToast("El código debe tener al menos 4 caracteres");
+        return;
+      }
+      if (c1 !== c2) {
+        showToast("Los códigos no coinciden");
+        return;
+      }
+      const newHash = await sha256Salted(c1);
+      _PORTAL_HASH = newHash;
+      try {
+        localStorage.setItem(STORAGE_KEYS.PORTAL_HASH, newHash);
+        localStorage.setItem(STORAGE_KEYS.PORTAL_AUTH, newHash);
+      } catch (e) {}
+      document.getElementById("newPortalCodeInput").value = "";
+      document.getElementById("confirmPortalCodeInput").value = "";
+      if (typeof window.__firebaseBridge.saveSecurityConfig === "function") {
+        try {
+          await window.__firebaseBridge.saveSecurityConfig({ portalHash: newHash });
+          showToast("Código del portal actualizado en Firebase");
+          return;
+        } catch (e) {}
+      }
+      showToast("Código actualizado localmente (sin nube)");
+    });
+
+    document.getElementById("saveAdminPinBtn").addEventListener("click", async () => {
+      const p1 = (document.getElementById("newAdminPinInput").value || "").trim();
+      const p2 = (document.getElementById("confirmAdminPinInput").value || "").trim();
+      if (!/^\d{4}$/.test(p1)) {
+        showToast("El PIN debe tener exactamente 4 dígitos");
+        return;
+      }
+      if (p1 !== p2) {
+        showToast("Los PIN no coinciden");
+        return;
+      }
+      const newHash = await sha256Salted(p1);
+      _ADMIN_HASH = newHash;
+      try {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, newHash);
+      } catch (e) {}
+      document.getElementById("newAdminPinInput").value = "";
+      document.getElementById("confirmAdminPinInput").value = "";
+      if (typeof window.__firebaseBridge.saveSecurityConfig === "function") {
+        try {
+          await window.__firebaseBridge.saveSecurityConfig({ adminHash: newHash });
+          showToast("PIN de Admin actualizado en Firebase");
+          return;
+        } catch (e) {}
+      }
+      showToast("PIN actualizado localmente (sin nube)");
+    });
+
+    document.getElementById("refreshIpLogsBtn").addEventListener("click", refreshIpLogsView);
+
+    document.getElementById("clearIpLogsBtn").addEventListener("click", async () => {
+      if (typeof window.__firebaseBridge.clearIpLogs === "function") {
+        try {
+          await window.__firebaseBridge.clearIpLogs();
+          renderIpLogs([]);
+          showToast("Registro de IPs limpiado");
+          return;
+        } catch (e) {}
+      }
+      saveLocalIpLogs([]);
+      renderIpLogs([]);
+      showToast("Registro local limpiado");
+    });
+
+    // =========================================================================
+    // 11. CONEXIÓN ASÍNCRONA A FIREBASE FIRESTORE (colitas-cab97)
+    // =========================================================================
+    window.__firebaseBridge = {
+      syncToCloud: null,
+      restoreCloudBackup: null,
+      saveSecurityConfig: null,
+      loadIpLogs: null,
+      clearIpLogs: null
+    };
+
+    function detectSimpleDevice() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone/i.test(ua)) return "iPhone";
+      if (/iPad/i.test(ua)) return "iPad";
+      if (/Android/i.test(ua)) return "Android";
+      if (/Windows/i.test(ua)) return "Windows PC";
+      if (/Macintosh|Mac OS X/i.test(ua)) return "Mac";
+      return "Dispositivo";
+    }
+
+    function renderIpLogs(logs) {
+      const listEl = document.getElementById("ipLogsList");
+      const statusEl = document.getElementById("ipLogsStatus");
+      if (!listEl) return;
+      const arr = Array.isArray(logs) ? logs : [];
+      if (statusEl) statusEl.textContent = `Mostrando ${arr.length} acceso(s) reciente(s) (máx. 50).`;
+      if (arr.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">Aún no hay accesos registrados.</div>`;
+        return;
+      }
+      listEl.innerHTML = arr.map((item) => {
+        const ts = item.ts ? new Date(item.ts).toLocaleString("es-DO", { dateStyle: "short", timeStyle: "short" }) : "—";
+        const ip = (item.ip || "Desconocida").replace(/[<>&"]/g, "");
+        const dev = (item.device || "Dispositivo").replace(/[<>&"]/g, "");
+        const mode = item.admin ? " · Admin" : "";
+        return `<div style="padding:7px 9px; background:var(--card); border:1px solid var(--border); border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.76rem;">
+          <div><strong style="font-family:monospace;">${ip}</strong><div style="color:var(--muted); font-size:0.7rem;">${dev}${mode}</div></div>
+          <div style="color:var(--muted); font-size:0.7rem; text-align:right; white-space:nowrap;">${ts}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function loadLocalIpLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.IP_LOGS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalIpLogs(logs) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.IP_LOGS, JSON.stringify((logs || []).slice(0, 50)));
+      } catch (e) {}
+    }
+
+    async function fetchPublicIp() {
+      try {
+        const r = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.ip) return String(d.ip);
+        }
+      } catch (e) {}
+      try {
+        const r2 = await fetch("https://ipwho.is/", { cache: "no-store" });
+        if (r2.ok) {
+          const d2 = await r2.json();
+          if (d2 && d2.ip) return String(d2.ip);
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setFirebaseBadge(text, isOk = false) {
+      const badge = document.getElementById("firebaseStatusBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.style.color = isOk ? "var(--green)" : "var(--muted)";
+    }
+
+    (async function initFirebaseCloudSync() {
+      if (!navigator.onLine || location.protocol === "file:") {
+        setFirebaseBadge("📴 Modo local (sin conexión)");
+        return;
+      }
+      try {
+        const cfg = JSON.parse(_decodeCfg(_OBF_FB));
+        const appMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+        const fsMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+
+        const app = appMod.initializeApp(cfg, "asotatur-tarifario-app");
+        const db = fsMod.getFirestore(app);
+        const catalogRef = fsMod.doc(db, "asotatur_tarifario", "catalog");
+        const backupRef = fsMod.doc(db, "asotatur_tarifario", "backup_ultimo");
+        const configRef = fsMod.doc(db, "asotatur_tarifario", "config");
+        const logsRef = fsMod.doc(db, "asotatur_tarifario", "access_logs");
+
+        // Leer claves personalizadas guardadas en la nube (si existen)
+        try {
+          const cfgSnap = await fsMod.getDoc(configRef);
+          if (cfgSnap.exists()) {
+            const c = cfgSnap.data() || {};
+            if (typeof c.portalHash === "string" && c.portalHash.length === 64) {
+              _PORTAL_HASH = c.portalHash;
+              try { localStorage.setItem(STORAGE_KEYS.PORTAL_HASH, c.portalHash); } catch (e) {}
+            }
+            if (typeof c.adminHash === "string" && c.adminHash.length === 64) {
+              _ADMIN_HASH = c.adminHash;
+              try { localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, c.adminHash); } catch (e) {}
+            }
+            checkPortalSession();
+          }
+        } catch (e) {}
+
+        // Registrar IP del dispositivo al entrar
+        (async () => {
+          const ip = await fetchPublicIp();
+          if (!ip) return;
+          const entry = {
+            ip,
+            device: detectSimpleDevice(),
+            ts: Date.now()
+          };
+          try {
+            const logSnap = await fsMod.getDoc(logsRef);
+            const prev = (logSnap.exists() && Array.isArray(logSnap.data().entries)) ? logSnap.data().entries : [];
+            const updated = [entry, ...prev].slice(0, 50);
+            await fsMod.setDoc(logsRef, { entries: updated, updatedAt: Date.now() });
+            saveLocalIpLogs(updated);
+            if (state.isAdmin) renderIpLogs(updated);
+          } catch (e) {
+            const prevLocal = loadLocalIpLogs();
+            const updatedLocal = [entry, ...prevLocal].slice(0, 50);
+            saveLocalIpLogs(updatedLocal);
+            if (state.isAdmin) renderIpLogs(updatedLocal);
+          }
+        })();
+
+        // Leer catálogo en la nube
+        const snap = await fsMod.getDoc(catalogRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.destinations) && data.destinations.length > 0) {
+            LIVE_DESTINATIONS = data.destinations;
+            persistLocalDestinations();
+            if (state.isAdmin) refreshAdminViews();
+            setFirebaseBadge("☁️ Sincronizado con Firebase", true);
+          } else {
+            setFirebaseBadge("☁️ Conectado (usando base local)", true);
+          }
+        } else {
+          setFirebaseBadge("☁️ Conectado (listo para publicar)", true);
+        }
+
+        // Guardar en nube creando backup automático previo
+        window.__firebaseBridge.syncToCloud = async function () {
+          setFirebaseBadge("⏳ Guardando backup y sincronizando...");
+          try {
+            const prevSnap = await fsMod.getDoc(catalogRef);
+            if (prevSnap.exists()) {
+              await fsMod.setDoc(backupRef, {
+                ...prevSnap.data(),
+                backedUpAt: Date.now()
+              });
+            } else {
+              const baseVault = typeof window.getBaseTarifasVault === "function" ? window.getBaseTarifasVault() : LIVE_DESTINATIONS;
+              await fsMod.setDoc(backupRef, {
+                destinations: baseVault,
+                backedUpAt: Date.now()
+              });
+            }
+
+            await fsMod.setDoc(catalogRef, {
+              destinations: LIVE_DESTINATIONS,
+              updatedAt: Date.now(),
+              total: LIVE_DESTINATIONS.length
+            });
+            setFirebaseBadge("☁️ Sincronizado con Firebase", true);
+            showToast("Guardado en Firebase + Backup automático");
+          } catch (err) {
+            setFirebaseBadge("⚠️ Error al guardar en nube");
+            showToast("No se pudo sincronizar con Firebase");
+          }
+        };
+
+        // Restaurar último backup desde Firestore
+        window.__firebaseBridge.restoreCloudBackup = async function () {
+          setFirebaseBadge("⏳ Restaurando backup de nube...");
+          try {
+            const bSnap = await fsMod.getDoc(backupRef);
+            if (!bSnap.exists() || !Array.isArray(bSnap.data().destinations)) {
+              showToast("No hay backup previo en Firebase");
+              setFirebaseBadge("☁️ Sincronizado con Firebase", true);
+              return;
+            }
+            pushAdminUndoSnapshot();
+            LIVE_DESTINATIONS = bSnap.data().destinations;
+            persistLocalDestinations();
+            refreshAdminViews();
+            setFirebaseBadge("☁️ Backup restaurado (pulsa Guardar para publicar)", true);
+            showToast("Backup de Firebase restaurado");
+          } catch (err) {
+            setFirebaseBadge("⚠️ Error restaurando backup");
+            showToast("Error al leer el backup de Firebase");
+          }
+        };
+
+        // Guardar claves (Portal / Admin) en Firebase
+        window.__firebaseBridge.saveSecurityConfig = async function (payload) {
+          await fsMod.setDoc(configRef, {
+            portalHash: _PORTAL_HASH,
+            adminHash: _ADMIN_HASH,
+            ...(payload || {}),
+            updatedAt: Date.now()
+          });
+        };
+
+        // Leer registro de IPs desde Firebase
+        window.__firebaseBridge.loadIpLogs = async function () {
+          const snapLogs = await fsMod.getDoc(logsRef);
+          const entries = (snapLogs.exists() && Array.isArray(snapLogs.data().entries)) ? snapLogs.data().entries : [];
+          saveLocalIpLogs(entries);
+          return entries;
+        };
+
+        // Limpiar registro de IPs en Firebase
+        window.__firebaseBridge.clearIpLogs = async function () {
+          await fsMod.setDoc(logsRef, { entries: [], updatedAt: Date.now() });
+          saveLocalIpLogs([]);
+        };
+      } catch (e) {
+        setFirebaseBadge("📴 Modo local (respaldo activo)");
+      }
+    })();
+
+    document.getElementById("adminSaveCloudBtn").addEventListener("click", () => {
+      if (typeof window.__firebaseBridge.syncToCloud === "function") {
+        window.__firebaseBridge.syncToCloud();
+      } else {
+        persistLocalDestinations();
+        showToast("Guardado localmente (sin conexión a nube)");
+      }
+    });
+
+    document.getElementById("backupForceSyncBtn").addEventListener("click", () => {
+      if (typeof window.__firebaseBridge.syncToCloud === "function") {
+        window.__firebaseBridge.syncToCloud();
+      } else {
+        persistLocalDestinations();
+        showToast("Guardado localmente (sin conexión a nube)");
+      }
+    });
+
+    document.getElementById("restoreCloudBackupBtn").addEventListener("click", () => {
+      if (typeof window.__firebaseBridge.restoreCloudBackup === "function") {
+        window.__firebaseBridge.restoreCloudBackup();
+      } else {
+        showToast("Conéctate a Internet para restaurar desde Firebase");
+      }
+    });
+
+    // =========================================================================
+    // 12. ESTADO OFFLINE, SERVICE WORKER E INICIALIZACIÓN
+    // =========================================================================
+    function updateOnlineStatus() {
+      document.getElementById("offlineBanner").style.display = navigator.onLine ? "none" : "block";
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
+
+    populateZoneSelectors();
+    loadSavedExchangeRate();
+    renderRecentQuotes();
+    updateOnlineStatus();
+  </script>
+</body>
+</html>

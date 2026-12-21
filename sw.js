@@ -1,5 +1,5 @@
 // Service Worker para ASOTATUR · Tarifario Oficial (GitHub Pages)
-const CACHE_NAME = "asotatur-pwa-v2026-12-14-1";
+const CACHE_NAME = "asotatur-pwa-v2026-12-20-2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -29,7 +29,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = event.request.url;
-  if (url.includes("firestore.googleapis.com") || url.includes("gstatic.com/firebasejs")) return;
+  if (url.includes("firestore.googleapis.com") || url.includes("gstatic.com/firebasejs") || url.includes("api.ipify.org") || url.includes("ipwho.is")) return;
 
   event.respondWith(
     fetch(event.request)
