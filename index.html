@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-version" content="2026.12.14.1" />
+  <meta name="app-version" content="2026.12.20.3" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -2324,11 +2324,15 @@
       const result = {};
       let anyEstimated = false;
       let anyRoundTripWaitNote = false;
+      const roundTripWaitTiers = [];
 
       VEHICLES.forEach(v => {
         const calc = calculateOfficialForVehicle(v);
         if (calc.anyEstimated) anyEstimated = true;
-        if (calc.hasRoundTripWaitNote) anyRoundTripWaitNote = true;
+        if (calc.hasRoundTripWaitNote) {
+          anyRoundTripWaitNote = true;
+          roundTripWaitTiers.push(v);
+        }
         const subtotal = calc.total;
         const discounted = Math.round(subtotal * factor * 100) / 100;
         const hasCustom = state.customPrices && state.customPrices[v] !== null && state.customPrices[v] !== "" && !isNaN(Number(state.customPrices[v]));
@@ -2343,7 +2347,7 @@
         };
       });
 
-      return { tiers: result, anyEstimated, anyRoundTripWaitNote, discountPercent: disc };
+      return { tiers: result, anyEstimated, anyRoundTripWaitNote, roundTripWaitTiers, discountPercent: disc };
     }
 
     // =========================================================================
@@ -2602,7 +2606,7 @@
         const d = DESTINATION_MAP.get(name);
         if (!d || d.roundTripEligible === false) return false;
         if (name === HOURLY_BASE_NAME || name === HOURLY_EXTRA_NAME) return false;
-        if (/(por hora|día completo|dia completo|full day)/i.test(name)) return false;
+        if (/(por hora|hora adicional|día completo|dia completo|full day|half day|medio día|medio dia|hourly)/i.test(name)) return false;
         return true;
       });
 
@@ -2611,6 +2615,7 @@
       }
 
       roundTripBtn.disabled = !allEligible;
+      roundTripBtn.style.display = allEligible ? "" : "none";
       oneWayBtn.classList.toggle("active", !state.roundTrip);
       roundTripBtn.classList.toggle("active", state.roundTrip);
     }
@@ -2867,9 +2872,12 @@
         if (state.exchangeRate && state.exchangeRate > 0) {
           lines.push(`_Tasa de referencia: 1 US$ = RD$ ${formatMoney(state.exchangeRate)}_`);
         }
-        if (pricesObj.anyRoundTripWaitNote) {
+        if (pricesObj.roundTripWaitTiers && pricesObj.roundTripWaitTiers.length > 0) {
+          const tiersLabel = pricesObj.roundTripWaitTiers.length === VEHICLES.length
+            ? "Ida y vuelta"
+            : `Ida y vuelta · ${pricesObj.roundTripWaitTiers.join(" y ")}`;
           lines.push("");
-          lines.push("⏳ *Nota sobre espera (Ida y vuelta):* Incluye *2 horas de espera* sin cambio de tarifa. A partir de ahí se cobra *US$ 20* por hora adicional.");
+          lines.push(`⏳ *Nota sobre espera (${tiersLabel}):* Incluye *2 horas de espera* sin cambio de tarifa. A partir de ahí se cobra *US$ 20* por hora adicional.`);
         }
         if (state.paymentMethod === "card") {
           lines.push("");
@@ -2893,9 +2901,12 @@
         if (state.exchangeRate && state.exchangeRate > 0) {
           lines.push(`_Reference rate: 1 US$ = RD$ ${formatMoney(state.exchangeRate)}_`);
         }
-        if (pricesObj.anyRoundTripWaitNote) {
+        if (pricesObj.roundTripWaitTiers && pricesObj.roundTripWaitTiers.length > 0) {
+          const tiersLabel = pricesObj.roundTripWaitTiers.length === VEHICLES.length
+            ? "Round trip"
+            : `Round trip · ${pricesObj.roundTripWaitTiers.join(" & ")}`;
           lines.push("");
-          lines.push("⏳ *Waiting time notice (Round trip):* Includes *2 hours of waiting time* with no rate change. After that, each additional hour is *US$ 20*.");
+          lines.push(`⏳ *Waiting time notice (${tiersLabel}):* Includes *2 hours of waiting time* with no rate change. After that, each additional hour is *US$ 20*.`);
         }
         if (state.paymentMethod === "card") {
           lines.push("");
@@ -2949,9 +2960,12 @@
 
       const roundTripWaitNote = document.getElementById("roundTripWaitNote");
       if (roundTripWaitNote) {
-        if (pricesObj.anyRoundTripWaitNote) {
+        if (pricesObj.roundTripWaitTiers && pricesObj.roundTripWaitTiers.length > 0) {
+          const tiersText = pricesObj.roundTripWaitTiers.length === VEHICLES.length
+            ? "servicios desde US$ 100"
+            : `${pricesObj.roundTripWaitTiers.join(" y ")} (desde US$ 100)`;
           roundTripWaitNote.style.display = "block";
-          roundTripWaitNote.textContent = "⏳ Ida y vuelta (servicios desde US$ 100): incluye 2 horas de espera sin cambio de tarifa. A partir de ahí se cobra US$ 20 por hora adicional.";
+          roundTripWaitNote.textContent = `⏳ Ida y vuelta (${tiersText}): incluye 2 horas de espera sin cambio de tarifa. A partir de ahí se cobra US$ 20 por hora adicional.`;
         } else {
           roundTripWaitNote.style.display = "none";
         }

@@ -1,5 +1,5 @@
 // Service Worker para ASOTATUR · Tarifario Oficial (GitHub Pages)
-const CACHE_NAME = "asotatur-pwa-v2026-12-20-2";
+const CACHE_NAME = "asotatur-pwa-v2026-12-20-3";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
